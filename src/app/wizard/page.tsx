@@ -52,7 +52,7 @@ export default function WizardPage() {
             </div>
             <h3 className="text-xl font-bold text-slate-800 uppercase tracking-wide">{status}</h3>
             <p className="text-slate-500 text-center text-lg leading-relaxed">
-              Based on your data, this is your baseline. We will use this to reach your goal of {answers.peso_objetivo || "?"} kg.
+              Basado en tus datos, esta es tu métrica base. La usaremos para ayudarte a alcanzar tu objetivo de {answers.peso_objetivo || "?"} kg.
             </p>
           </div>
         );
@@ -65,7 +65,7 @@ export default function WizardPage() {
               <Check className="text-[#6D68F6] w-10 h-10" />
             </div>
             <p className="text-slate-500 text-lg leading-relaxed">
-              {currentQuestion.description || "We have analyzed this information to perfect your plan."}
+              {currentQuestion.description || "Hemos analizado esta información para perfeccionar tu plan."}
             </p>
           </div>
         );
@@ -172,7 +172,7 @@ export default function WizardPage() {
         {/* Header Progress */}
         <div className="mb-8 z-10 px-2 lg:px-0">
           <div className="text-xl font-bold mb-4 tracking-wide text-white/90">
-            Question {currentStep + 1} / {totalSteps}
+            Pregunta {currentStep + 1} / {totalSteps}
           </div>
           <div className="w-full h-2 bg-white/20 rounded-full overflow-hidden">
             <div 
@@ -228,7 +228,7 @@ export default function WizardPage() {
                 <button
                   onClick={handleClose}
                   className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full bg-slate-100 hover:bg-red-100 text-slate-400 hover:text-red-500 border-4 border-white shadow-xl flex items-center justify-center transition-all transform hover:scale-110"
-                  aria-label="Exit wizard"
+                  aria-label="Salir del cuestionario"
                 >
                   <X size={28} strokeWidth={3} />
                 </button>
