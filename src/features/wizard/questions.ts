@@ -1,4 +1,4 @@
-export type QuestionType = "text" | "number" | "select" | "radio" | "multi-select" | "textarea";
+export type QuestionType = "text" | "number" | "select" | "radio" | "multi-select" | "textarea" | "info";
 
 export interface QuestionOption {
   label: string;
@@ -13,6 +13,7 @@ export interface WizardQuestion {
   options?: QuestionOption[];
   placeholder?: string;
   required?: boolean;
+  image?: string;
 }
 
 export const wizardQuestions: WizardQuestion[] = [
@@ -26,6 +27,7 @@ export const wizardQuestions: WizardQuestion[] = [
       { label: "Femenino", value: "femenino" },
     ],
     required: true,
+    image: "/images/image_b00kozb00kozb00k.png",
   },
   {
     id: "edad",
@@ -56,6 +58,13 @@ export const wizardQuestions: WizardQuestion[] = [
     required: true,
   },
   {
+    id: "info_bmi",
+    title: "Análisis Inicial",
+    description: "Calculando tu Índice de Masa Corporal (IMC) y metabolismo basal ideal basado en tus datos...",
+    type: "info",
+    image: "/images/wizard/wizard_bmi_data_1774188481856.png",
+  },
+  {
     id: "tipo_cuerpo",
     title: "¿Cómo describirías tu tipo de cuerpo actual?",
     type: "radio",
@@ -77,6 +86,7 @@ export const wizardQuestions: WizardQuestion[] = [
       { label: "Rendimiento y resistencia física", value: "rendimiento" },
     ],
     required: true,
+    image: "/images/image_ls8um3ls8um3ls8u.png",
   },
   {
     id: "nivel_experiencia",
@@ -137,6 +147,7 @@ export const wizardQuestions: WizardQuestion[] = [
     type: "textarea",
     placeholder: "Ej: Asma, Hipertensión, Diabetes, o 'Ninguna'.",
     required: true,
+    image: "/images/image_xtb25jxtb25jxtb2.png",
   },
   {
     id: "condicion_cardio",
@@ -148,6 +159,13 @@ export const wizardQuestions: WizardQuestion[] = [
       { label: "Alta (Hago cardio intenso/corro regularmente)", value: "alta" },
     ],
     required: true,
+  },
+  {
+    id: "info_fitness",
+    title: "Perfil Deportivo",
+    description: "Hemos analizado tu experiencia y condición para adaptar el volumen e intensidad de tu plan. Estás a un paso de comenzar.",
+    type: "info",
+    image: "/images/wizard/wizard_motivation_1774188512977.png",
   },
   {
     id: "horas_sueno",
@@ -211,6 +229,13 @@ export const wizardQuestions: WizardQuestion[] = [
       { label: "Más de 3 Litros", value: "mas_3" },
     ],
     required: true,
+  },
+  {
+    id: "info_water",
+    title: "El Poder de la Hidratación",
+    description: "Una hidratación consistente es esencial para un metabolismo eficiente y vitalidad real.",
+    type: "info",
+    image: "/images/wizard/wizard_hydration_1774188527230.png",
   },
   {
     id: "actividad_diaria",
