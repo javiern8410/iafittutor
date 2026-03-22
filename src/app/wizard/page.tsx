@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Check } from "lucide-react";
+import { X, Check, ArrowLeft, ArrowRight } from "lucide-react";
 import { useWizardStore } from "@/features/wizard/store";
 import { wizardQuestions } from "@/features/wizard/questions";
 
@@ -31,9 +31,11 @@ export default function WizardPage() {
   const handleBack = () => {
     if (currentStep > 0) {
       setCurrentStep(currentStep - 1);
-    } else {
-      router.push("/");
     }
+  };
+
+  const handleClose = () => {
+    router.push("/");
   };
 
   const renderInfoContent = () => {
@@ -165,18 +167,7 @@ export default function WizardPage() {
   return (
     <div className="min-h-screen bg-[#6D68F6] text-white flex flex-col relative overflow-hidden font-sans">
       
-      {/* Top Left Yellow Arc Button */}
-      <div className="absolute top-0 left-0 w-[140px] h-[140px] bg-[#FFA32A] rounded-br-[100%] -translate-x-[20%] -translate-y-[20%] flex items-center justify-center z-50">
-        <button 
-          onClick={handleBack} 
-          className="absolute bottom-6 right-6 text-white hover:text-white/80 transition-colors p-2"
-          aria-label="Go back"
-        >
-          <X size={32} strokeWidth={2.5} />
-        </button>
-      </div>
-
-      <div className="w-full max-w-xl mx-auto flex flex-col flex-1 px-6 pt-32 pb-12 z-10">
+      <div className="w-full max-w-xl mx-auto flex flex-col flex-1 px-6 pt-16 pb-12 z-10">
         
         {/* Header Progress */}
         <div className="mb-8 z-10 px-2 lg:px-0">
@@ -224,14 +215,30 @@ export default function WizardPage() {
                 {renderQuestionInput()}
               </div>
 
-              {/* Next Button pinned inside card or right at the bottom */}
-              <div className="w-full flex justify-end mt-12 mb-[-20px] sm:mb-[-40px]">
+              {/* Bottom Buttons pinned inside card or right at the bottom */}
+              <div className="w-full flex items-center justify-between mt-12 mb-[-20px] sm:mb-[-40px] gap-2 sm:gap-4 relative z-20">
+                <button
+                  onClick={handleBack}
+                  disabled={currentStep === 0}
+                  className="bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 font-bold px-4 sm:px-6 py-4 sm:py-5 rounded-[1.5rem] shadow-[0_10px_20px_rgba(0,0,0,0.05)] border-2 border-slate-200 transition-all flex items-center justify-center transform hover:-translate-y-1 flex-1 sm:flex-none"
+                >
+                  <ArrowLeft className="mr-1 sm:mr-2" size={20} /> <span className="hidden sm:inline">Atrás</span>
+                </button>
+
+                <button
+                  onClick={handleClose}
+                  className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full bg-slate-100 hover:bg-red-100 text-slate-400 hover:text-red-500 border-4 border-white shadow-xl flex items-center justify-center transition-all transform hover:scale-110"
+                  aria-label="Exit wizard"
+                >
+                  <X size={28} strokeWidth={3} />
+                </button>
+
                 <button
                   onClick={handleNext}
                   disabled={isNextDisabled}
-                  className="bg-[#FFA32A] hover:bg-[#F29415] disabled:bg-[#FFA32A]/50 disabled:cursor-not-allowed text-white font-bold text-xl px-12 py-5 rounded-[1.5rem] shadow-[0_10px_20px_rgba(255,163,42,0.4)] transition-all flex items-center justify-center transform hover:-translate-y-1"
+                  className="bg-[#FFA32A] hover:bg-[#F29415] disabled:bg-[#FFA32A]/50 disabled:cursor-not-allowed text-white font-bold px-4 sm:px-6 py-4 sm:py-5 rounded-[1.5rem] shadow-[0_10px_20px_rgba(255,163,42,0.4)] transition-all flex items-center justify-center transform hover:-translate-y-1 flex-1 sm:flex-none"
                 >
-                  {currentStep === totalSteps - 1 ? "Start" : "Next"}
+                  <span className="hidden sm:inline">{currentStep === totalSteps - 1 ? "Finalizar" : "Siguiente"}</span> <ArrowRight className="ml-1 sm:ml-2" size={20} />
                 </button>
               </div>
 
