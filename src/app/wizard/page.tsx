@@ -3,14 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Activity, CheckCircle2, Zap, Droplet, Heart, Target } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { wizardQuestions } from "@/features/wizard/questions";
+import { X, Check } from "lucide-react";
 import { useWizardStore } from "@/features/wizard/store";
+import { wizardQuestions } from "@/features/wizard/questions";
 
 export default function WizardPage() {
   const router = useRouter();
@@ -42,49 +37,36 @@ export default function WizardPage() {
   };
 
   const renderInfoContent = () => {
-    switch(currentQuestion.id) {
+    switch (currentQuestion.id) {
       case "info_bmi":
         const height = parseFloat(answers.altura || "175");
         const weight = parseFloat(answers.peso_actual || "75");
         const bmi = height > 0 ? (weight / Math.pow(height / 100, 2)) : 0;
         const status = bmi < 18.5 ? "Bajo peso" : bmi < 25 ? "Peso normal" : bmi < 30 ? "Sobrepeso" : "Obesidad";
         return (
-          <div className="space-y-6 text-center w-full">
-            <div className="flex flex-col items-center justify-center py-12 px-6 bg-emerald-500/10 rounded-[2rem] border border-emerald-500/20 shadow-inner">
-              <Heart className="w-12 h-12 text-emerald-400 mb-4 animate-pulse" />
-              <div className="text-7xl font-black text-white drop-shadow-lg">{bmi.toFixed(1)}</div>
-              <div className="text-xl font-bold text-emerald-300 uppercase tracking-widest mt-2">{status}</div>
+          <div className="space-y-6 flex flex-col items-center">
+            <div className="w-24 h-24 bg-[#FFA32A]/20 rounded-full flex items-center justify-center mb-4">
+              <span className="text-4xl font-black text-[#FFA32A]">{bmi.toFixed(1)}</span>
             </div>
-            <p className="text-slate-300 text-lg sm:text-xl font-light leading-relaxed mt-6">
-              Esta es tu métrica base. Usaremos este índice junto a tu objetivo de <span className="text-white font-bold">{answers.peso_objetivo || "?"} kg</span> para construir el plan metabólico perfecto.
+            <h3 className="text-xl font-bold text-slate-800 uppercase tracking-wide">{status}</h3>
+            <p className="text-slate-500 text-center text-lg leading-relaxed">
+              Based on your data, this is your baseline. We will use this to reach your goal of {answers.peso_objetivo || "?"} kg.
             </p>
           </div>
         );
       case "info_fitness":
+      case "info_water":
+      default:
         return (
-          <div className="space-y-6 text-center w-full">
-            <div className="flex flex-col items-center justify-center py-12 px-6 bg-indigo-500/10 rounded-[2rem] border border-indigo-500/20 shadow-inner">
-              <Target className="w-12 h-12 text-indigo-400 mb-4" />
-              <div className="text-3xl font-bold text-white mb-2">Perfil Establecido</div>
-              <p className="text-indigo-200 text-lg italic">"A gran visión, grandes resultados"</p>
+          <div className="space-y-6 flex flex-col items-center text-center">
+            <div className="w-24 h-24 bg-[#6D68F6]/10 rounded-full flex items-center justify-center mb-4">
+              <Check className="text-[#6D68F6] w-10 h-10" />
             </div>
-            <p className="text-slate-300 text-lg sm:text-xl font-light leading-relaxed mt-6">
-              Considerando tu experiencia como <span className="text-white font-bold">{answers.nivel_experiencia?.replace(/_/g, ' ') || "atleta"}</span>, la estructura de tus rutinas será diseñada para máxima hipertrofia o quema de grasa sin sobreentrenamiento.
+            <p className="text-slate-500 text-lg leading-relaxed">
+              {currentQuestion.description || "We have analyzed this information to perfect your plan."}
             </p>
           </div>
         );
-      case "info_water":
-        return (
-          <div className="space-y-6 text-center w-full">
-            <div className="flex flex-col items-center justify-center py-12 px-6 bg-blue-500/10 rounded-[2rem] border border-blue-500/20 shadow-inner">
-              <Droplet className="w-12 h-12 text-blue-400 mb-4 animate-bounce" />
-              <div className="text-4xl font-bold text-white mb-2">El Motor del Metabolismo</div>
-              <p className="text-blue-200 text-lg">Garantizar una hidratación adecuada acelerará tus progresos.</p>
-            </div>
-          </div>
-        );
-      default:
-        return null;
     }
   };
 
@@ -94,16 +76,21 @@ export default function WizardPage() {
     switch (currentQuestion.type) {
       case "radio":
         return (
-          <div className="flex flex-col space-y-4 mt-6">
+          <div className="flex flex-col space-y-4">
             {currentQuestion.options?.map((option) => (
               <label
                 key={option.value}
-                className={`flex items-center space-x-4 border-2 p-5 rounded-2xl cursor-pointer transition-all duration-300 group ${
+                className={`flex items-center justify-between p-4 sm:p-5 rounded-2xl border-2 transition-all cursor-pointer font-medium text-lg ${
                   currentAnswer === option.value
-                    ? "border-emerald-500 bg-emerald-500/15 text-white shadow-[0_0_20px_rgba(16,185,129,0.2)]"
-                    : "border-white/10 text-slate-300 hover:border-emerald-500/50 hover:bg-white/5"
+                    ? "bg-[#FFA32A] border-[#FFA32A] text-white shadow-md relative overflow-hidden"
+                    : "bg-transparent border-slate-200 text-slate-500 hover:border-[#FFA32A]/40 hover:bg-slate-50"
                 }`}
               >
+                {/* Subtle overlay pattern for selected state as seen in reference */}
+                {currentAnswer === option.value && (
+                  <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle, #000 2px, transparent 2px)', backgroundSize: '16px 16px' }} />
+                )}
+                
                 <input
                   type="radio"
                   name={currentQuestion.id}
@@ -112,12 +99,13 @@ export default function WizardPage() {
                   onChange={() => setAnswer(currentQuestion.id, option.value)}
                   className="hidden"
                 />
-                <div className={`w-7 h-7 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
-                  currentAnswer === option.value ? "border-emerald-400 bg-emerald-500/20" : "border-slate-500 group-hover:border-emerald-400/50"
-                }`}>
-                  {currentAnswer === option.value && <div className="w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,1)]" />}
-                </div>
-                <span className="text-lg lg:text-xl font-medium">{option.label}</span>
+                <span className="relative z-10">{option.label}</span>
+                
+                {currentAnswer === option.value && (
+                  <div className="relative z-10 w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
+                    <Check size={16} className="text-white" strokeWidth={3} />
+                  </div>
+                )}
               </label>
             ))}
           </div>
@@ -125,13 +113,13 @@ export default function WizardPage() {
       case "text":
       case "number":
         return (
-          <div className="mt-8">
-            <Input
+          <div className="mt-4">
+            <input
               type={currentQuestion.type}
               placeholder={currentQuestion.placeholder}
               value={currentAnswer}
               onChange={(e) => setAnswer(currentQuestion.id, e.target.value)}
-              className="h-20 text-2xl bg-black/40 border-white/10 focus-visible:ring-emerald-500 focus-visible:border-emerald-500 px-8 rounded-2xl shadow-inner text-white placeholder:text-slate-600 font-bold"
+              className="w-full h-16 text-xl bg-white border-2 border-slate-200 focus:border-[#FFA32A] focus:ring-0 outline-none px-6 rounded-2xl text-slate-800 placeholder:text-slate-400 font-medium transition-colors"
               autoFocus
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && !isNextDisabled) {
@@ -143,30 +131,30 @@ export default function WizardPage() {
         );
       case "textarea":
         return (
-          <div className="mt-8">
-            <Textarea
+          <div className="mt-4">
+            <textarea
               placeholder={currentQuestion.placeholder}
               value={currentAnswer}
               onChange={(e) => setAnswer(currentQuestion.id, e.target.value)}
-              className="min-h-[200px] text-xl bg-black/40 border-white/10 focus-visible:ring-emerald-500 focus-visible:border-emerald-500 p-8 rounded-2xl shadow-inner text-white placeholder:text-slate-600 resize-none font-medium"
+              className="w-full min-h-[160px] text-lg bg-white border-2 border-slate-200 focus:border-[#FFA32A] focus:ring-0 outline-none p-6 rounded-2xl text-slate-800 placeholder:text-slate-400 font-medium transition-colors resize-none"
             />
           </div>
         );
       case "select":
         return (
-          <div className="mt-8">
-            <Select value={currentAnswer} onValueChange={(val) => setAnswer(currentQuestion.id, val ?? "")}>
-              <SelectTrigger className="h-20 text-xl bg-black/40 border-white/10 focus:ring-emerald-500 focus:border-emerald-500 px-8 rounded-2xl text-white font-medium">
-                <SelectValue placeholder="Selecciona una opción" />
-              </SelectTrigger>
-              <SelectContent className="bg-slate-900 border-white/10 text-white rounded-2xl">
-                {currentQuestion.options?.map((option) => (
-                  <SelectItem key={option.value} value={option.value} className="focus:bg-emerald-500/20 focus:text-emerald-300 text-lg py-4 cursor-pointer">
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+          <div className="mt-4 relative">
+            <select 
+              value={currentAnswer} 
+              onChange={(e) => setAnswer(currentQuestion.id, e.target.value)}
+              className="w-full h-16 text-xl bg-white border-2 border-slate-200 focus:border-[#FFA32A] focus:ring-0 outline-none px-6 rounded-2xl text-slate-800 appearance-none font-medium transition-colors"
+            >
+              <option value="" disabled>Selecciona una opción</option>
+              {currentQuestion.options?.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
           </div>
         );
       default:
@@ -174,113 +162,83 @@ export default function WizardPage() {
     }
   };
 
-  const displayImage = currentQuestion.image || "/images/wizard/wizard_general_fitness_1774188837811.png";
-
   return (
-    <div className="min-h-screen bg-[#050505] text-slate-50 flex items-center justify-center font-sans relative overflow-x-hidden selection:bg-emerald-500/30">
+    <div className="min-h-screen bg-[#6D68F6] text-white flex flex-col relative overflow-hidden font-sans">
       
-      {/* Immersive Background Gradients */}
-      <div className="fixed top-[-20%] left-[-10%] w-[60%] h-[60%] bg-emerald-700/20 rounded-full blur-[150px] pointer-events-none" />
-      <div className="fixed bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-700/20 rounded-full blur-[150px] pointer-events-none" />
+      {/* Top Left Yellow Arc Button */}
+      <div className="absolute top-0 left-0 w-[140px] h-[140px] bg-[#FFA32A] rounded-br-[100%] -translate-x-[20%] -translate-y-[20%] flex items-center justify-center z-50">
+        <button 
+          onClick={handleBack} 
+          className="absolute bottom-6 right-6 text-white hover:text-white/80 transition-colors p-2"
+          aria-label="Go back"
+        >
+          <X size={32} strokeWidth={2.5} />
+        </button>
+      </div>
 
-      <div className="w-full h-full min-h-screen max-w-7xl mx-auto flex flex-col z-10 px-4 sm:px-6 lg:px-8 py-6">
+      <div className="w-full max-w-xl mx-auto flex flex-col flex-1 px-6 pt-32 pb-12 z-10">
         
-        {/* Header / Logo */}
-        <header className="flex items-center justify-between mb-8 sm:mb-12 shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-[0_0_20px_rgba(52,211,153,0.5)]">
-              <Zap className="h-7 w-7 text-black drop-shadow-sm" />
-            </div>
-            <span className="font-extrabold text-3xl tracking-tight text-white drop-shadow-lg">AIFit<span className="text-emerald-400">Tutor</span></span>
+        {/* Header Progress */}
+        <div className="mb-8 z-10 px-2 lg:px-0">
+          <div className="text-xl font-bold mb-4 tracking-wide text-white/90">
+            Question {currentStep + 1} / {totalSteps}
           </div>
-          <div className="w-48 sm:w-64">
-            <div className="flex justify-between text-xs sm:text-sm font-bold text-emerald-400 mb-2 uppercase tracking-wider">
-              <span>Progreso</span>
-              <span>{Math.round(progressPercentage)}%</span>
-            </div>
-            <Progress value={progressPercentage} className="h-3 bg-white/5 rounded-full overflow-hidden [&>div]:bg-gradient-to-r [&>div]:from-teal-500 [&>div]:to-emerald-400 shadow-inner border border-white/5" />
+          <div className="w-full h-2 bg-white/20 rounded-full overflow-hidden">
+            <div 
+              className="h-full bg-[#FFA32A] rounded-full transition-all duration-500 ease-out" 
+              style={{ width: `${Math.max(5, progressPercentage)}%` }} 
+            />
           </div>
-        </header>
+        </div>
 
-        {/* Main Content Area: Card Layout */}
-        <main className="flex-1 flex flex-col lg:flex-row items-stretch justify-center gap-6 lg:gap-10">
+        {/* Card Stack Area */}
+        <div className="relative flex-1 flex flex-col mt-4 mb-8">
           
-          {/* Left Column: Huge Image Panel */}
-          <div className="w-full lg:w-5/12 xl:w-1/2 flex items-center">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={displayImage}
-                initial={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, scale: 1.05, filter: "blur(10px)" }}
-                transition={{ duration: 0.5, ease: "anticipate" }}
-                className="relative w-full h-[30vh] sm:h-[40vh] lg:h-[75vh] min-h-[300px] rounded-[3rem] overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] ring-1 ring-white/5 group bg-slate-900"
-              >
-                {/* Ensure absolute path correctness and use img for foolproof rendering */}
-                <img 
-                  src={displayImage}
-                  alt="Fitness Context"
-                  className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-1000 ease-out"
-                />
-                
-                {/* Vignette Overlay for premium look */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent mix-blend-multiply" />
-                <div className="absolute inset-0 bg-gradient-to-tr from-emerald-900/40 to-transparent mix-blend-overlay" />
-              </motion.div>
-            </AnimatePresence>
-          </div>
+          {/* Decorative background stacked cards */}
+          <div className="absolute inset-x-6 -bottom-4 top-10 bg-[#5B55E2] rounded-[2.5rem] z-0" />
+          <div className="absolute inset-x-12 -bottom-8 top-10 bg-[#4742BE] rounded-[2.5rem] z-0" />
 
-          {/* Right Column: Interaction Form */}
-          <div className="w-full lg:w-7/12 xl:w-1/2 flex items-center">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentStep}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
-                transition={{ duration: 0.4, type: "spring", stiffness: 200, damping: 20 }}
-                className="w-full bg-white/[0.03] backdrop-blur-3xl p-6 sm:p-10 lg:p-14 rounded-[3rem] border border-white/10 shadow-2xl relative overflow-hidden"
-              >
-                <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-[80px] -z-10 translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-                
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-4 text-white tracking-tight leading-[1.1] drop-shadow-md">
-                  {currentQuestion.title}
-                </h1>
-                
-                {currentQuestion.description && (
-                  <p className="text-slate-400 mb-8 font-medium text-lg lg:text-xl">{currentQuestion.description}</p>
-                )}
-
-                <div className="mt-8 mb-12">
-                  {renderQuestionInput()}
+          {/* Main Content White Card */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentStep}
+              className="relative bg-white text-slate-800 rounded-[2.5rem] shadow-2xl p-8 sm:p-10 flex flex-col z-10 h-full min-h-[500px]"
+              initial={{ x: 30, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: -30, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              
+              {/* Optional Mini Illustration inside the card */}
+              {currentQuestion.image && (
+                <div className="w-32 h-32 mb-6">
+                  <img src={currentQuestion.image} className="w-full h-full object-contain" alt="Question specific context" />
                 </div>
+              )}
 
-                <div className="mt-auto flex justify-between items-center pt-8 border-t border-white/10">
-                  <Button
-                    variant="ghost"
-                    onClick={handleBack}
-                    className="text-slate-400 hover:text-white hover:bg-white/10 rounded-2xl h-14 px-6 text-lg font-bold transition-all"
-                  >
-                    <ArrowLeft className="mr-3 h-6 w-6" /> Atrás
-                  </Button>
+              <h2 className="text-3xl font-extrabold mb-8 text-slate-900 leading-[1.3] drop-shadow-sm">
+                {currentQuestion.title}
+              </h2>
 
-                  <Button
-                    onClick={handleNext}
-                    disabled={isNextDisabled}
-                    className="bg-white text-black hover:bg-emerald-400 font-extrabold px-8 sm:px-10 h-16 rounded-2xl text-lg lg:text-xl shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba(52,211,153,0.6)] transition-all duration-300 data-[disabled]:opacity-30 data-[disabled]:cursor-not-allowed group"
-                  >
-                    {currentStep === totalSteps - 1 ? (
-                      <>Comenzar <CheckCircle2 className="ml-3 h-7 w-7 group-hover:scale-110 transition-transform" /></>
-                    ) : (
-                      <>Siguiente <ArrowRight className="ml-3 h-7 w-7 group-hover:translate-x-1 transition-transform" /></>
-                    )}
-                  </Button>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+              <div className="flex-1 w-full">
+                {renderQuestionInput()}
+              </div>
 
-        </main>
+              {/* Next Button pinned inside card or right at the bottom */}
+              <div className="w-full flex justify-end mt-12 mb-[-20px] sm:mb-[-40px]">
+                <button
+                  onClick={handleNext}
+                  disabled={isNextDisabled}
+                  className="bg-[#FFA32A] hover:bg-[#F29415] disabled:bg-[#FFA32A]/50 disabled:cursor-not-allowed text-white font-bold text-xl px-12 py-5 rounded-[1.5rem] shadow-[0_10px_20px_rgba(255,163,42,0.4)] transition-all flex items-center justify-center transform hover:-translate-y-1"
+                >
+                  {currentStep === totalSteps - 1 ? "Start" : "Next"}
+                </button>
+              </div>
+
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
       </div>
     </div>
   );
