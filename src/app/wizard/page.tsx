@@ -47,12 +47,14 @@ export default function WizardPage() {
         const status = bmi < 18.5 ? "Bajo peso" : bmi < 25 ? "Peso normal" : bmi < 30 ? "Sobrepeso" : "Obesidad";
         return (
           <div className="space-y-6 flex flex-col items-center">
-            <div className="w-24 h-24 bg-[#FFA32A]/20 rounded-full flex items-center justify-center mb-4">
-              <span className="text-4xl font-black text-[#FFA32A]">{bmi.toFixed(1)}</span>
+            <div className="relative -mt-12 sm:-mt-16 w-32 h-32 sm:w-40 sm:h-40 bg-white rounded-[2rem] shadow-[0_20px_40px_rgba(0,0,0,0.1)] flex flex-col items-center justify-center border-8 border-white rotate-3 transform hover:rotate-0 transition-all duration-300 z-20">
+              <span className="text-5xl font-black text-[#FFA32A] drop-shadow-sm">{bmi.toFixed(1)}</span>
+              <span className="text-sm font-extrabold text-[#6D68F6] mt-1 tracking-widest">IMC</span>
             </div>
-            <h3 className="text-xl font-bold text-slate-800 uppercase tracking-wide">{status}</h3>
-            <p className="text-slate-500 text-center text-lg leading-relaxed">
-              Basado en tus datos, esta es tu métrica base. La usaremos para ayudarte a alcanzar tu objetivo de {answers.peso_objetivo || "?"} kg.
+            <h2 className="text-3xl font-extrabold text-slate-900 leading-[1.3] text-center drop-shadow-sm pt-2">{currentQuestion.title}</h2>
+            <h3 className="text-lg font-bold text-[#6D68F6] uppercase tracking-wider bg-[#6D68F6]/10 px-6 py-2 rounded-full ring-1 ring-[#6D68F6]/20">{status}</h3>
+            <p className="text-slate-500 text-center text-lg leading-relaxed max-w-md">
+              Basado en tus datos, esta es tu métrica base. La usaremos para ayudarte a alcanzar tu objetivo de <strong className="text-slate-800">{answers.peso_objetivo || "?"} kg</strong>.
             </p>
           </div>
         );
@@ -61,10 +63,11 @@ export default function WizardPage() {
       default:
         return (
           <div className="space-y-6 flex flex-col items-center text-center">
-            <div className="w-24 h-24 bg-[#6D68F6]/10 rounded-full flex items-center justify-center mb-4">
-              <Check className="text-[#6D68F6] w-10 h-10" />
+            <div className="relative -mt-10 sm:-mt-14 w-24 h-24 sm:w-28 sm:h-28 bg-[#6D68F6] rounded-3xl shadow-[0_15px_30px_rgba(109,104,246,0.3)] flex items-center justify-center border-4 border-white rotate-[-5deg] transform hover:rotate-0 transition-all z-20">
+              <Check className="text-white w-12 h-12 stroke-[3px]" />
             </div>
-            <p className="text-slate-500 text-lg leading-relaxed">
+            <h2 className="text-3xl font-extrabold text-slate-900 leading-[1.3] mt-4">{currentQuestion.title}</h2>
+            <p className="text-slate-500 text-lg leading-relaxed max-w-sm">
               {currentQuestion.description || "Hemos analizado esta información para perfeccionar tu plan."}
             </p>
           </div>
@@ -193,53 +196,62 @@ export default function WizardPage() {
           <AnimatePresence mode="wait">
             <motion.div
               key={currentStep}
-              className="relative bg-white text-slate-800 rounded-[2.5rem] shadow-2xl p-8 sm:p-10 flex flex-col z-10 h-full min-h-[500px]"
+              className="relative bg-white text-slate-800 rounded-[2.5rem] shadow-2xl flex flex-col z-10 h-full min-h-[500px]"
               initial={{ x: 30, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: -30, opacity: 0 }}
               transition={{ duration: 0.3 }}
             >
               
-              {/* Optional Mini Illustration inside the card */}
+              {/* Professional Hero Image */}
               {currentQuestion.image && (
-                <div className="w-32 h-32 mb-6">
-                  <img src={currentQuestion.image} className="w-full h-full object-contain" alt="Question specific context" />
+                <div className="absolute top-0 left-0 w-full h-[220px] sm:h-[280px] rounded-t-[2.5rem] overflow-hidden z-0 pointer-events-none">
+                  <img src={currentQuestion.image} className="w-full h-full object-cover" alt="Context" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-white via-white/50 to-transparent" />
+                  <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white to-transparent" />
                 </div>
               )}
 
-              <h2 className="text-3xl font-extrabold mb-8 text-slate-900 leading-[1.3] drop-shadow-sm">
-                {currentQuestion.title}
-              </h2>
+              {/* Content Container */}
+              <div className={`flex flex-col flex-1 px-6 sm:px-10 pb-8 sm:pb-10 relative z-10 ${currentQuestion.image && currentQuestion.type !== 'info' ? 'pt-[160px] sm:pt-[220px]' : currentQuestion.type === 'info' && currentQuestion.image ? 'pt-[140px] sm:pt-[200px]' : 'pt-8 sm:pt-10'}`}>
+                
+                {currentQuestion.type !== "info" && (
+                  <h2 className={`text-3xl sm:text-4xl font-extrabold mb-8 text-slate-900 leading-[1.25] tracking-tight drop-shadow-sm ${currentQuestion.image ? 'mt-4' : ''}`}>
+                    {currentQuestion.title}
+                  </h2>
+                )}
 
-              <div className="flex-1 w-full">
-                {renderQuestionInput()}
-              </div>
+                <div className="flex-1 w-full relative z-20">
+                  {renderQuestionInput()}
+                </div>
 
-              {/* Bottom Buttons pinned inside card or right at the bottom */}
-              <div className="w-full flex items-center justify-between mt-12 mb-[-20px] sm:mb-[-40px] gap-2 sm:gap-4 relative z-20">
-                <button
-                  onClick={handleBack}
-                  disabled={currentStep === 0}
-                  className="bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 font-bold px-4 sm:px-6 py-4 sm:py-5 rounded-[1.5rem] shadow-[0_10px_20px_rgba(0,0,0,0.05)] border-2 border-slate-200 transition-all flex items-center justify-center transform hover:-translate-y-1 flex-1 sm:flex-none"
-                >
-                  <ArrowLeft className="mr-1 sm:mr-2" size={20} /> <span className="hidden sm:inline">Atrás</span>
-                </button>
+                {/* Bottom Buttons pinned inside card or right at the bottom */}
+                <div className="w-full flex items-center justify-between mt-12 mb-[-20px] sm:mb-[-40px] gap-2 sm:gap-4 relative z-30">
+                  <button
+                    onClick={handleBack}
+                    disabled={currentStep === 0}
+                    className="bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 font-bold px-4 sm:px-6 py-4 sm:py-5 rounded-[1.5rem] shadow-[0_10px_20px_rgba(0,0,0,0.05)] border-2 border-slate-200 transition-all flex items-center justify-center transform hover:-translate-y-1 flex-1 sm:flex-none"
+                  >
+                    <ArrowLeft className="mr-1 sm:mr-2" size={20} /> <span className="hidden sm:inline">Atrás</span>
+                  </button>
 
-                <button
-                  onClick={handleClose}
-                  className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full bg-slate-100 hover:bg-red-100 text-slate-400 hover:text-red-500 border-4 border-white shadow-xl flex items-center justify-center transition-all transform hover:scale-110"
-                  aria-label="Salir del cuestionario"
-                >
-                  <X size={28} strokeWidth={3} />
-                </button>
+                  <button
+                    onClick={handleClose}
+                    className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full bg-slate-100/90 backdrop-blur hover:bg-red-100 text-slate-400 hover:text-red-500 border-4 border-white shadow-xl flex items-center justify-center transition-all transform hover:scale-110"
+                    aria-label="Salir del cuestionario"
+                  >
+                    <X size={28} strokeWidth={3} />
+                  </button>
 
-                <button
-                  onClick={handleNext}
-                  disabled={isNextDisabled}
-                  className="bg-[#FFA32A] hover:bg-[#F29415] disabled:bg-[#FFA32A]/50 disabled:cursor-not-allowed text-white font-bold px-4 sm:px-6 py-4 sm:py-5 rounded-[1.5rem] shadow-[0_10px_20px_rgba(255,163,42,0.4)] transition-all flex items-center justify-center transform hover:-translate-y-1 flex-1 sm:flex-none"
-                >
-                  <span className="hidden sm:inline">{currentStep === totalSteps - 1 ? "Finalizar" : "Siguiente"}</span> <ArrowRight className="ml-1 sm:ml-2" size={20} />
-                </button>
+                  <button
+                    onClick={handleNext}
+                    disabled={isNextDisabled}
+                    className="bg-[#FFA32A] hover:bg-[#F29415] disabled:bg-[#FFA32A]/50 disabled:cursor-not-allowed text-white font-bold px-4 sm:px-6 py-4 sm:py-5 rounded-[1.5rem] shadow-[0_10px_20px_rgba(255,163,42,0.4)] transition-all flex items-center justify-center transform hover:-translate-y-1 flex-1 sm:flex-none"
+                  >
+                    <span className="hidden sm:inline">{currentStep === totalSteps - 1 ? "Finalizar" : "Siguiente"}</span> <ArrowRight className="ml-1 sm:ml-2" size={20} />
+                  </button>
+                </div>
+
               </div>
 
             </motion.div>
