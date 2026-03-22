@@ -15,7 +15,13 @@ export default function WizardPage() {
 
   const totalSteps = wizardQuestions.length;
   const currentQuestion = wizardQuestions[currentStep];
-  const progressPercentage = ((currentStep + 1) / totalSteps) * 100;
+
+  const totalActionableSteps = wizardQuestions.filter((q) => q.type !== "info").length;
+  const currentActionableStep = wizardQuestions
+    .slice(0, currentStep + 1)
+    .filter((q) => q.type !== "info").length;
+
+  const progressPercentage = (currentActionableStep / totalActionableSteps) * 100;
 
   const currentAnswer = answers[currentQuestion.id] || "";
   const isNextDisabled = currentQuestion.type !== "info" && currentQuestion.required && !currentAnswer;
@@ -175,7 +181,9 @@ export default function WizardPage() {
         {/* Header Progress */}
         <div className="mb-8 z-10 px-2 lg:px-0">
           <div className="text-xl font-bold mb-4 tracking-wide text-white/90">
-            Pregunta {currentStep + 1} / {totalSteps}
+            {currentQuestion.type === "info" 
+              ? "Información del Programa" 
+              : `Pregunta ${currentActionableStep} / ${totalActionableSteps}`}
           </div>
           <div className="w-full h-2 bg-white/20 rounded-full overflow-hidden">
             <div 
