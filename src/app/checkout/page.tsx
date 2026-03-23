@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { CheckCircle2, Lock, ShieldCheck, Dumbbell, Activity } from "lucide-react";
+import { CheckCircle2, Lock, ShieldCheck, Dumbbell, Activity, ChevronRight, Zap } from "lucide-react";
 import { createClient } from "@/infrastructure/supabase/client";
 import { createCheckoutSession } from "@/actions/checkout";
 import { toast } from "sonner";
@@ -17,7 +17,7 @@ export default function CheckoutPage() {
   const [authLoading, setAuthLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  
+
   const supabase = createClient();
 
   useEffect(() => {
@@ -32,12 +32,12 @@ export default function CheckoutPage() {
       }
     }
     checkUser();
-    
+
     // Auth state listener
     const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user || null);
     });
-    
+
     return () => {
       authListener.subscription.unsubscribe();
     };
@@ -48,7 +48,7 @@ export default function CheckoutPage() {
       toast.error("Por favor, ingresa correo y contraseña.");
       return;
     }
-    
+
     setAuthLoading(true);
     try {
       if (isSignUp) {
@@ -82,7 +82,7 @@ export default function CheckoutPage() {
       toast.error("Debes iniciar sesión primero.");
       return;
     }
-    
+
     try {
       setLoading(true);
       // Initiate Stripe Checkout using the Server Action
@@ -101,119 +101,161 @@ export default function CheckoutPage() {
   if (loading && !user) {
     return (
       <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-        <Activity className="h-10 w-10 text-emerald-500 animate-pulse" />
+        <Activity className="h-10 w-10 text-[#6D68F6] animate-pulse" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-50 flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-4xl grid md:grid-cols-2 gap-8 items-start">
-        
-        {/* Left Side: Summary & Trust */}
-        <div className="bg-slate-900 border border-slate-800 p-8 rounded-3xl">
-          <div className="inline-block p-3 bg-emerald-500/10 rounded-2xl mb-6">
-            <Dumbbell className="h-8 w-8 text-emerald-400" />
-          </div>
-          <h2 className="text-3xl font-bold text-white mb-4">Tu Plan está listo para ser generado.</h2>
-          <p className="text-slate-400 mb-8">Nuestra inteligencia artificial usará tus 25 respuestas para calcular exactamente lo que tu cuerpo necesita. Obtendrás un PDF con:</p>
-          
-          <ul className="space-y-4 mb-8">
-            <li className="flex items-center text-slate-300">
-              <CheckCircle2 className="h-5 w-5 text-emerald-400 mr-3" /> Rutina de 30 días progresiva
-            </li>
-            <li className="flex items-center text-slate-300">
-              <CheckCircle2 className="h-5 w-5 text-emerald-400 mr-3" /> Pautas nutricionales exactas
-            </li>
-            <li className="flex items-center text-slate-300">
-              <CheckCircle2 className="h-5 w-5 text-emerald-400 mr-3" /> Adaptado a tus lesiones e historial
-            </li>
-            <li className="flex items-center text-slate-300">
-              <CheckCircle2 className="h-5 w-5 text-emerald-400 mr-3" /> Enlace de descarga inmediato por correo
-            </li>
-          </ul>
+    <div className="min-h-screen bg-slate-950 text-slate-50 flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans">
+      
+      {/* Ambient background Orbs */}
+      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#6D68F6]/20 rounded-full blur-[120px] pointer-events-none animate-pulse" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-[#FFA32A]/10 rounded-full blur-[150px] pointer-events-none" />
 
-          <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 flex justify-between items-center">
+      <div className="w-full max-w-5xl grid lg:grid-cols-2 gap-10 items-stretch relative z-10 py-10">
+
+        {/* Left Side: Summary & Trust */}
+        <div className="bg-slate-900/50 backdrop-blur-2xl border border-white/5 p-8 sm:p-12 rounded-[2.5rem] flex flex-col justify-between shadow-2xl">
+          <div>
+            <div className="flex items-center gap-3 mb-10">
+              <div className="bg-[#FFA32A]/20 p-2 rounded-xl">
+                <Zap className="h-6 w-6 text-[#FFA32A]" />
+              </div>
+              <span className="font-extrabold text-2xl tracking-tighter text-white">AIFit<span className="text-[#FFA32A]">Tutor</span></span>
+            </div>
+
+            <h2 className="text-4xl sm:text-5xl font-black text-white mb-6 leading-[1.1] tracking-tight">
+              Tu Plan está <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6D68F6] to-indigo-400">Listo.</span>
+            </h2>
+            <p className="text-slate-400 mb-10 text-lg leading-relaxed font-medium">Nuestra inteligencia artificial ha procesado tus respuestas para calcular exactamente lo que tu cuerpo necesita hoy.</p>
+
+            <ul className="space-y-5 mb-12">
+              {[
+                "Rutina de 30 días progresiva",
+                "Pautas nutricionales exactas",
+                "Adaptado a tus lesiones e historial",
+                "Enlace de descarga inmediato"
+              ].map((item, i) => (
+                <li key={i} className="flex items-center text-slate-200 font-semibold group">
+                  <div className="bg-[#6D68F6]/20 p-1.5 rounded-lg mr-4 group-hover:bg-[#6D68F6]/40 transition-colors">
+                    <CheckCircle2 className="h-5 w-5 text-[#6D68F6]" />
+                  </div>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 flex justify-between items-center group hover:border-[#FFA32A]/30 transition-all duration-500">
             <div>
-              <p className="text-slate-400 font-medium text-sm">Precio Total</p>
-              <p className="text-3xl font-bold text-white">$3.99 USD</p>
+              <p className="text-slate-400 font-bold text-xs uppercase tracking-widest mb-1">Precio Total</p>
+              <p className="text-4xl font-black text-white">$3.99 <span className="text-sm font-medium text-slate-500">USD</span></p>
             </div>
             <div className="text-right">
-              <p className="text-xs text-slate-500 flex items-center gap-1 justify-end"><Lock className="h-3 w-3"/> Pago Seguro</p>
+              <div className="bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-full text-[10px] font-black tracking-widest inline-flex items-center gap-1 mb-2">
+                <Lock className="h-3 w-3" /> PAGO SEGURO
+              </div>
+              <p className="text-[10px] text-slate-500 font-bold">Sin suscripciones ocultas.</p>
             </div>
           </div>
         </div>
 
         {/* Right Side: Auth & Payment */}
-        <div className="bg-slate-900 border border-slate-800 p-8 rounded-3xl">
+        <div className="bg-slate-900/50 backdrop-blur-2xl border border-white/5 p-8 sm:p-12 rounded-[2.5rem] flex flex-col justify-center shadow-2xl relative overflow-hidden">
+          
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[#6D68F6]/10 blur-[60px] pointer-events-none" />
+
           {!user ? (
-            <div className="space-y-6">
-              <div className="text-center mb-6">
-                <h3 className="text-2xl font-bold text-white mb-2">Crea tu cuenta</h3>
-                <p className="text-sm text-slate-400">Guarda tus respuestas y asocia tu plan a tu correo.</p>
+            <div className="space-y-8 relative z-10">
+              <div className="text-center mb-8">
+                <div className="inline-block bg-[#6D68F6]/20 p-3 rounded-full mb-6">
+                  <ShieldCheck className="h-10 w-10 text-[#6D68F6]" />
+                </div>
+                <h3 className="text-3xl font-black text-white mb-2 underline decoration-[#FFA32A] decoration-4 underline-offset-8">Acceso Seguro</h3>
+                <p className="text-slate-400 font-medium pt-4">Guarda tus respuestas y asocia tu plan a tu correo.</p>
               </div>
 
-              <div className="space-y-4">
-                <Button 
-                  onClick={handleGoogleAuth} 
-                  variant="outline" 
-                  className="w-full h-12 border-slate-700 bg-white text-slate-900 hover:bg-slate-100 font-bold"
+              <div className="space-y-5">
+                <button
+                  onClick={handleGoogleAuth}
+                  className="w-full h-16 bg-white hover:bg-slate-100 text-slate-900 font-black rounded-2xl flex items-center justify-center gap-3 transition-all transform active:scale-95 shadow-xl group"
                 >
-                  <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24"><path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                  <svg className="w-6 h-6" viewBox="0 0 24 24"><path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" /><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" /><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" /><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" /></svg>
                   Continuar con Google
-                </Button>
-                
-                <div className="relative">
-                  <div className="absolute inset-0 flex items-center"><span className="w-full border-t border-slate-700" /></div>
-                  <div className="relative flex justify-center text-xs uppercase"><span className="bg-slate-900 px-2 text-slate-400">O con correo</span></div>
+                </button>
+
+                <div className="relative py-4">
+                  <div className="absolute inset-0 flex items-center"><span className="w-full border-t border-white/10" /></div>
+                  <div className="relative flex justify-center text-[10px] font-black uppercase tracking-[0.2em]"><span className="bg-[#0f172a] px-4 text-slate-500">O con correo directo</span></div>
                 </div>
 
-                <div className="space-y-3">
-                  <Input 
-                    type="email" 
-                    placeholder="tucorreo@ejemplo.com" 
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="bg-slate-950 border-slate-700 h-12"
-                  />
-                  <Input 
-                    type="password" 
-                    placeholder="Contraseña" 
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="bg-slate-950 border-slate-700 h-12"
-                  />
-                  <div className="grid grid-cols-2 gap-3 pt-2">
-                    <Button onClick={() => handleEmailAuth(false)} disabled={authLoading} variant="outline" className="border-slate-700 hover:bg-slate-800 text-white">Inicia Sesión</Button>
-                    <Button onClick={() => handleEmailAuth(true)} disabled={authLoading} className="bg-emerald-500 hover:bg-emerald-600 text-slate-950">Regístrate</Button>
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black text-slate-500 uppercase ml-2 tracking-widest">Email</label>
+                    <Input
+                      type="email"
+                      placeholder="tucorreo@ejemplo.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="bg-slate-950/50 border-white/10 h-14 rounded-xl text-white font-medium focus:border-[#6D68F6]/50 focus:ring-[#6D68F6]/20"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black text-slate-500 uppercase ml-2 tracking-widest">Contraseña</label>
+                    <Input
+                      type="password"
+                      placeholder="••••••••"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="bg-slate-950/50 border-white/10 h-14 rounded-xl text-white font-medium focus:border-[#6D68F6]/50 focus:ring-[#6D68F6]/20"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 pt-4">
+                    <Button onClick={() => handleEmailAuth(false)} disabled={authLoading} variant="outline" className="h-14 border-white/10 bg-white/5 hover:bg-white/10 text-white font-bold rounded-xl active:scale-95 transition-all">Inicia Sesión</Button>
+                    <Button onClick={() => handleEmailAuth(true)} disabled={authLoading} className="h-14 bg-[#6D68F6] hover:bg-[#5B55E2] text-white font-black rounded-xl shadow-lg active:scale-95 transition-all">Regístrate</Button>
                   </div>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="space-y-8 flex flex-col items-center justify-center text-center py-6">
-              <div className="w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center border border-emerald-500/30">
-                <ShieldCheck className="h-8 w-8 text-emerald-400" />
+            <div className="space-y-10 flex flex-col items-center justify-center text-center py-6 relative z-10">
+              <div className="relative">
+                <div className="absolute inset-0 bg-[#FFA32A]/20 blur-2xl rounded-full scale-150 animate-pulse" />
+                <div className="w-24 h-24 bg-slate-950 rounded-3xl flex items-center justify-center border-2 border-[#FFA32A] shadow-[0_0_30px_rgba(255,163,42,0.3)] relative transition-transform hover:rotate-3 duration-500">
+                  <Zap className="h-10 w-10 text-[#FFA32A]" />
+                </div>
               </div>
-              <div>
-                <h3 className="text-2xl font-bold text-white mb-2">Cuenta Protegida</h3>
-                <p className="text-slate-400">Has accedido como <br/><strong className="text-white">{user.email}</strong></p>
+              
+              <div className="space-y-3">
+                <h3 className="text-3xl font-black text-white">¡Sesión Activa!</h3>
+                <p className="text-slate-400 font-medium leading-relaxed">Estás autenticado como <br /><span className="text-[#FFA32A] font-black text-lg">{user.email}</span></p>
               </div>
 
-              <div className="w-full">
-                <Button 
-                  onClick={handlePayment} 
+              <div className="w-full pt-6">
+                <Button
+                  onClick={handlePayment}
                   disabled={loading}
-                  className="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold h-14 text-lg rounded-xl shadow-[0_0_30px_-5px_rgba(16,185,129,0.4)] transition-all"
+                  className="w-full bg-[#FFA32A] hover:bg-amber-400 text-slate-950 font-black h-20 text-2xl rounded-2xl shadow-[0_20px_40px_rgba(255,163,42,0.3)] transition-all transform hover:-translate-y-2 group flex items-center justify-center"
                 >
-                  {loading ? "Procesando Sesión..." : "Pagar con Stripe"}
+                  <span className="flex items-center gap-3">
+                    {loading ? "Procesando Sesión..." : "Pagar y Generar Plan"}
+                    {!loading && <ChevronRight className="h-6 w-6 group-hover:translate-x-2 transition-transform" />}
+                  </span>
                 </Button>
-                <p className="text-xs text-slate-500 mt-4">Al pagar aceptas que los pagos procesados y servicios digitales no tienen reembolso tras el envío del PDF.</p>
+                <div className="flex items-center justify-center gap-2 mt-8 opacity-50">
+                  <ShieldCheck className="h-4 w-4 text-slate-500" />
+                  <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Generación Digital con Garantía de Satisfacción</p>
+                </div>
               </div>
             </div>
           )}
         </div>
       </div>
+
+      <footer className="mt-20 text-slate-600 font-bold text-xs uppercase tracking-[0.3em] relative z-10 opacity-50">
+        © 2026 AIFitTutor Master Plan
+      </footer>
     </div>
   );
 }
