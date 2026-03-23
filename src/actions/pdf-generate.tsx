@@ -1,6 +1,6 @@
 import React from "react";
 import { Page, Text, View, Document, StyleSheet, renderToStream } from "@react-pdf/renderer";
-import { createClient } from "@/infrastructure/supabase/server";
+import { createAdminClient } from "@/infrastructure/supabase/admin";
 
 // Simple bold modern styles
 const styles = StyleSheet.create({
@@ -29,7 +29,7 @@ const FitnessPlanPDF = ({ planText }: { planText: string }) => (
 export async function generateAndUploadPDF(planText: string, userId: string) {
   // 1. Generate PDF Stream
   const stream = await renderToStream(<FitnessPlanPDF planText={planText} />);
-  
+
   // Convert Node Stream to ArrayBuffer for uploading
   const chunks: Buffer[] = [];
   for await (const chunk of stream) {
@@ -38,7 +38,7 @@ export async function generateAndUploadPDF(planText: string, userId: string) {
   const pdfBuffer = Buffer.concat(chunks);
 
   // 2. Upload to Supabase Storage
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const fileName = `plans/${userId}_${Date.now()}.pdf`;
 
   const { error } = await supabase.storage

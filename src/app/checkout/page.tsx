@@ -70,7 +70,12 @@ export default function CheckoutPage() {
 
   const handleGoogleAuth = async () => {
     try {
-      const { error } = await supabase.auth.signInWithOAuth({ provider: 'google' });
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin + '/checkout',
+        },
+      });
       if (error) throw error;
     } catch (error: unknown) {
       toast.error("Error al conectar con Google.");
@@ -108,7 +113,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50 flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans">
-      
+
       {/* Ambient background Orbs */}
       <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#6D68F6]/20 rounded-full blur-[120px] pointer-events-none animate-pulse" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-[#FFA32A]/10 rounded-full blur-[150px] pointer-events-none" />
@@ -150,7 +155,7 @@ export default function CheckoutPage() {
           <div className="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 flex justify-between items-center group hover:border-[#FFA32A]/30 transition-all duration-500">
             <div>
               <p className="text-slate-400 font-bold text-xs uppercase tracking-widest mb-1">Precio Total</p>
-              <p className="text-4xl font-black text-white">$3.99 <span className="text-sm font-medium text-slate-500">USD</span></p>
+              <p className="text-4xl font-black text-white">3.99€ <span className="text-sm font-medium text-slate-500">EUR</span></p>
             </div>
             <div className="text-right">
               <div className="bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-full text-[10px] font-black tracking-widest inline-flex items-center gap-1 mb-2">
@@ -163,7 +168,7 @@ export default function CheckoutPage() {
 
         {/* Right Side: Auth & Payment */}
         <div className="bg-slate-900/50 backdrop-blur-2xl border border-white/5 p-8 sm:p-12 rounded-[2.5rem] flex flex-col justify-center shadow-2xl relative overflow-hidden">
-          
+
           <div className="absolute top-0 right-0 w-32 h-32 bg-[#6D68F6]/10 blur-[60px] pointer-events-none" />
 
           {!user ? (
@@ -226,7 +231,7 @@ export default function CheckoutPage() {
                   <Zap className="h-10 w-10 text-[#FFA32A]" />
                 </div>
               </div>
-              
+
               <div className="space-y-3">
                 <h3 className="text-3xl font-black text-white">¡Sesión Activa!</h3>
                 <p className="text-slate-400 font-medium leading-relaxed">Estás autenticado como <br /><span className="text-[#FFA32A] font-black text-lg">{user.email}</span></p>
