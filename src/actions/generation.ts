@@ -9,10 +9,6 @@ export async function processPlanGeneration(planId: string) {
   console.log(`🚀 [Generation] Starting for plan: ${planId}`);
   const supabase = createAdminClient();
 
-  if (!planId) {
-    throw new Error("No se ha proporcionado un ID de plan.");
-  }
-
   // 1. Fetch the pending plan and answers
   const { data: plan, error: fetchError } = await supabase
     .from("fitness_plans")

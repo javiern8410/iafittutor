@@ -6,11 +6,18 @@ import { processPlanGeneration } from "@/actions/generation";
 import { CheckCircle2, Loader2, Zap, ArrowRight, Download, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { Suspense } from "react";
 
-export default function GeneratingPlanPage() {
-  const searchParams = useSearchParams();
+export default function GeneratingPlanPage({ searchParams }: { searchParams: { plan_id: string } }) {
+  return (
+    <Suspense fallback={<div>Cargando el generador de planes...</div>}>
+      <GeneratingPlanContent planId={searchParams.plan_id} />
+    </Suspense>
+  );
+}
+
+function GeneratingPlanContent({ planId }: { planId: string }) {
   const router = useRouter();
-  const planId = searchParams.get("plan_id");
 
   const [status, setStatus] = useState<"loading" | "generating" | "completed" | "error">("generating");
   const [progress, setProgress] = useState(0);
