@@ -26,10 +26,20 @@ function GeneratingPlanContent() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
 
   useEffect(() => {
+    console.log("🔍 [Debug] GeneratingPlanContent mounted");
+    console.log("🔍 [Debug] Raw searchParams:", searchParams.toString());
+    console.log("🔍 [Debug] planId from URL:", planId);
+
     if (!planId) {
-      toast.error("No se ha encontrado ningún plan para generar, debe completar las preguntas del asistente.");
-      router.push("/");
-      return;
+      console.warn("⚠️ [Debug] No planId found yet. Waiting or redirecting...");
+      // Give it a bit of time in case of slow hydration, but if after a while it's still null, then error.
+      const timer = setTimeout(() => {
+        if (!planId) {
+          toast.error("No se ha encontrado ningún plan para generar, debe completar las preguntas del asistente.");
+          router.push("/");
+        }
+      }, 2000);
+      return () => clearTimeout(timer);
     }
 
     // Progress simulation while action runs
