@@ -8,16 +8,18 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Suspense } from "react";
 
-export default function GeneratingPlanPage({ searchParams }: { searchParams: { plan_id: string } }) {
+export default function GeneratingPlanPage() {
   return (
     <Suspense fallback={<div>Cargando el generador de planes...</div>}>
-      <GeneratingPlanContent planId={searchParams.plan_id} />
+      <GeneratingPlanContent />
     </Suspense>
   );
 }
 
-function GeneratingPlanContent({ planId }: { planId: string }) {
+function GeneratingPlanContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const planId = searchParams.get("plan_id");
 
   const [status, setStatus] = useState<"loading" | "generating" | "completed" | "error">("generating");
   const [progress, setProgress] = useState(0);

@@ -6,8 +6,9 @@ import { Toaster } from "@/components/ui/sonner";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://aifittutor.com"),
   title: "AIFitTutor - Tu Entrenador Personal con Inteligencia Artificial",
-  description: "Logra tu cuerpo ideal en 30 días. Generamos un plan hiper-personalizado de entrenamiento y nutrición validado por la ciencia en menos de 2 minutos.",
+  description: "Logra tu cuerpo ideal en 30 días con planes hiper-personalizados de entrenamiento y nutrición generados por IA de élite.",
   keywords: ["fitness", "entrenamiento", "inteligencia artificial", "plan de dieta", "bajar de peso", "ganar musculo"],
   authors: [{ name: "AIFitTutor Team" }],
   openGraph: {
@@ -15,12 +16,22 @@ export const metadata: Metadata = {
     description: "La IA analiza tus 25 puntos biométricos y diseña la rutina y dieta perfectas para ti.",
     url: "https://aifittutor.com",
     siteName: "AIFitTutor",
+    images: [
+      {
+        url: "/images/og-main.png",
+        width: 1200,
+        height: 630,
+        alt: "AIFitTutor - Tu Plan de Transformación con IA",
+      },
+    ],
+    locale: "es_ES",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "AIFitTutor | Transforma tu Cuerpo",
     description: "Generador de planes de entrenamiento con IA especializada.",
+    images: ["/images/og-main.png"],
   }
 };
 
