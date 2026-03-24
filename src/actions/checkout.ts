@@ -5,11 +5,11 @@ import { headers } from "next/headers";
 import { createClient } from "@/infrastructure/supabase/server";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
-  apiVersion: "2026-02-25.clover", // Updated to the latest known API version
+  apiVersion: "2026-02-25.clover",
 });
 
-export async function createCheckoutSession(_answers: Record<string, string>) {
-  // Validate auth
+export async function createCheckoutSession(answers: Record<string, string>) {
+  // 1. Validate auth
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
@@ -17,7 +17,24 @@ export async function createCheckoutSession(_answers: Record<string, string>) {
     throw new Error("Must be logged in to create a checkout session");
   }
 
-  // Create Checkout Session
+  // 2. Save Plan to DB as 'pending'
+  // This ensures the answers are not lost if metadata limit is reached
+  const { data: plan, error: dbError } = await supabase
+    .from("fitness_plans")
+    .insert({
+      user_id: user.id,
+      status: "pending",
+      survey_answers: answers,
+    })
+    .select("id")
+    .single();
+
+  if (dbError) {
+    console.error("DB Save Error:", dbError);
+    throw new Error("Error al guardar el borrador del plan.");
+  }
+
+  // 3. Create Stripe Checkout Session
   const headersList = await headers();
   const domain = headersList.get("origin") || "http://localhost:3000";
 
@@ -26,30 +43,24 @@ export async function createCheckoutSession(_answers: Record<string, string>) {
     customer_email: user.email,
     line_items: [
       {
-        price_data: {
-          currency: "usd",
-          product_data: {
-            name: "Plan de Entrenamiento 100% Personalizado por IA",
-            description: "Tu hoja de ruta de 30 días para transformar tu cuerpo.",
-          },
-          unit_amount: 399, // $3.99
-        },
+        price: "price_1TE8xuK3G5pWZLt5eMK7N9EA", // AIFitTutor Master Plan (EUR)
         quantity: 1,
       },
     ],
     metadata: {
       userId: user.id,
-      // We pass the stringified answers in metadata to process it on webhook completion.
-      // Note: Stripe metadata has a 500 character limit per value and max 50 keys.
-      // So it's better to store answers in Supabase DB with a session ID,
-      // and only pass the DB row ID in metadata.
-      // For this implementation, we assume we will save to DB first.
-      answersReference: "temp-integration-save-db-first", 
+      planId: plan.id, // Store for webhook use
     },
     mode: "payment",
-    success_url: `${domain}/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${domain}/wizard`,
+    success_url: `${domain}/generating-plan?session_id={CHECKOUT_SESSION_ID}&plan_id=${plan.id}`,
+    cancel_url: `${domain}/checkout`,
   });
+
+  // 4. Update the plan with the session ID for extra safety
+  await supabase
+    .from("fitness_plans")
+    .update({ stripe_session_id: session.id })
+    .eq("id", plan.id);
 
   return { url: session.url };
 }

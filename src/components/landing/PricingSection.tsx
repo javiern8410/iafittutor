@@ -38,9 +38,9 @@ export function PricingSection() {
           </div>
 
           <div className="bg-white/10 backdrop-blur-2xl rounded-[2rem] lg:rounded-[3rem] p-6 sm:p-10 md:p-12 text-center w-full lg:max-w-[480px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/20 relative z-20 transform lg:hover:scale-105 transition-transform duration-500">
-            <div className="inline-block bg-white/10 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-slate-300 font-bold mb-4 sm:mb-6 text-xs sm:text-sm tracking-widest uppercase">Valor Real <span className="line-through decoration-red-500 decoration-[2px] sm:decoration-[3px] ml-1 sm:ml-2 text-white">$49.99</span></div>
+            <div className="inline-block bg-white/10 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-slate-300 font-bold mb-4 sm:mb-6 text-xs sm:text-sm tracking-widest uppercase">Valor Real <span className="line-through decoration-red-500 decoration-[2px] sm:decoration-[3px] ml-1 sm:ml-2 text-white">49.99€</span></div>
             <div className="text-6xl sm:text-[5rem] lg:text-[5.5rem] font-black text-white mb-2 drop-shadow-[0_0_20px_rgba(255,255,255,0.3)] leading-none">
-              $3.99
+              3.99€
             </div>
             <p className="text-lg sm:text-xl text-slate-300 mb-6 lg:mb-10 font-bold block">Cobro único de por vida.</p>
             <Link href="/wizard" className="block w-full">

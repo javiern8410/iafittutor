@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { processPlanGeneration } from "@/actions/generation";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
   apiVersion: "2026-02-25.clover",
@@ -27,21 +28,22 @@ export async function POST(req: Request) {
 
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
-    
-    // The payment was successful. We begin the execution pipeline:
-    // 1. Fetch user's answers from DB (simulated by answersReference for now)
-    // 2. Generate Plan with AI
-    // 3. Generate PDF
-    // 4. Save to Supabase
-    // 5. Send with Resend
+    const planId = session.metadata?.planId;
 
-    console.log("✅ Checkout Session Completed:", session.id);
-    
-    // In a real scenario, fetch answers from DB using session.metadata.answersReference
-    // const planText = await generateFitnessPlan(answers);
-    // const pdfBuffer = await generatePDF(planText);
-    // const url = await uploadToSupabase(pdfBuffer, session.metadata.userId);
-    // await sendEmail(session.customer_details.email, url);
+    if (planId) {
+      console.log("✅ Checkout Session Completed. Starting background generation for Plan:", planId);
+      
+      // We trigger the generation. processPlanGeneration checks if it's already done
+      // via the UI flow. This is a safety measure.
+      try {
+        await processPlanGeneration(planId);
+        console.log("🚀 Background generation successful for Plan:", planId);
+      } catch (error) {
+        console.error("❌ Background generation FAILED for Plan:", planId, error);
+      }
+    } else {
+      console.warn("⚠️ No planId found in session metadata.");
+    }
   }
 
   return NextResponse.json({ received: true });
