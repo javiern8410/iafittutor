@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import { Analytics } from "@vercel/analytics/next"
 
 const inter = Inter({ subsets: ["latin"] });
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://aifittutor.vercel.app";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aifittutor.com"),
+  metadataBase: new URL(SITE_URL),
   title: "AIFitTutor - Tu Entrenador Personal con Inteligencia Artificial",
   description: "Logra tu cuerpo ideal en 30 días con planes hiper-personalizados de entrenamiento y nutrición generados por IA de élite.",
   keywords: ["fitness", "entrenamiento", "inteligencia artificial", "plan de dieta", "bajar de peso", "ganar musculo"],
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AIFitTutor | Transforma tu Cuerpo en 30 Días",
     description: "La IA analiza tus 25 puntos biométricos y diseña la rutina y dieta perfectas para ti.",
-    url: "https://aifittutor.com",
+    url: SITE_URL,
     siteName: "AIFitTutor",
     images: [
       {
@@ -45,6 +47,7 @@ export default function RootLayout({
       <body className={`${inter.className} bg-slate-950 text-slate-50 antialiased`}>
         {children}
         <Toaster />
+        <Analytics />
       </body>
     </html>
   );

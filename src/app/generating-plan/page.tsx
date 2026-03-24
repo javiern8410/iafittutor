@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { processPlanGeneration } from "@/actions/generation";
-import { CheckCircle2, Loader2, Zap, ArrowRight, Download, Mail } from "lucide-react";
+import { CheckCircle2, Zap, ArrowRight, Download, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Suspense } from "react";
@@ -26,13 +26,7 @@ function GeneratingPlanContent() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
 
   useEffect(() => {
-    console.log("🔍 [Debug] GeneratingPlanContent mounted");
-    console.log("🔍 [Debug] Raw searchParams:", searchParams.toString());
-    console.log("🔍 [Debug] planId from URL:", planId);
-
     if (!planId) {
-      console.warn("⚠️ [Debug] No planId found yet. Waiting or redirecting...");
-      // Give it a bit of time in case of slow hydration, but if after a while it's still null, then error.
       const timer = setTimeout(() => {
         if (!planId) {
           toast.error("No se ha encontrado ningún plan para generar, debe completar las preguntas del asistente.");
