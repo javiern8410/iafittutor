@@ -5,7 +5,7 @@ import { generateFitnessPlan } from "./ai-generate";
 import { generateAndUploadPDF } from "./pdf-generate";
 import { sendFitnessPlanEmail } from "./email-send";
 
-export async function processPlanGeneration(planId: string | null) {
+export async function processPlanGeneration(planId: string) {
   console.log(`🚀 [Generation] Starting for plan: ${planId}`);
   const supabase = createAdminClient();
 
