@@ -3,21 +3,23 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { processPlanGeneration } from "@/actions/generation";
-import { CheckCircle2, Loader2, Zap, ArrowRight, Download, Mail } from "lucide-react";
+import { CheckCircle2, Zap, ArrowRight, Download, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Suspense } from "react";
 
-export default function GeneratingPlanPage({ searchParams }: { searchParams: { plan_id: string } }) {
+export default function GeneratingPlanPage() {
   return (
     <Suspense fallback={<div>Cargando el generador de planes...</div>}>
-      <GeneratingPlanContent planId={searchParams.plan_id} />
+      <GeneratingPlanContent />
     </Suspense>
   );
 }
 
-function GeneratingPlanContent({ planId }: { planId: string }) {
+function GeneratingPlanContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const planId = searchParams.get("plan_id");
 
   const [status, setStatus] = useState<"loading" | "generating" | "completed" | "error">("generating");
   const [progress, setProgress] = useState(0);
@@ -25,9 +27,13 @@ function GeneratingPlanContent({ planId }: { planId: string }) {
 
   useEffect(() => {
     if (!planId) {
-      toast.error("No se ha encontrado ningún plan para generar, debe completar las preguntas del asistente.");
-      router.push("/");
-      return;
+      const timer = setTimeout(() => {
+        if (!planId) {
+          toast.error("No se ha encontrado ningún plan para generar, debe completar las preguntas del asistente.");
+          router.push("/");
+        }
+      }, 2000);
+      return () => clearTimeout(timer);
     }
 
     // Progress simulation while action runs
