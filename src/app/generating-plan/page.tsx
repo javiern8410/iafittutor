@@ -30,7 +30,7 @@ export default function GeneratingPlanPage() {
 
     async function startGeneration() {
       try {
-        const result = await processPlanGeneration(planId);
+        const result = await processPlanGeneration(planId!);
         if (result.success) {
           setProgress(100);
           setStatus("completed");
