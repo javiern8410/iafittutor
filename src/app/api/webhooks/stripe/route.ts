@@ -32,11 +32,11 @@ export async function POST(req: Request) {
 
     if (planId) {
       console.log("✅ Checkout Session Completed. Starting background generation for Plan:", planId);
-      
+
       // We trigger the generation. processPlanGeneration checks if it's already done
       // via the UI flow. This is a safety measure.
       try {
-        await processPlanGeneration(planId);
+        await processPlanGeneration(planId, session.id);
         console.log("🚀 Background generation successful for Plan:", planId);
       } catch (error) {
         console.error("❌ Background generation FAILED for Plan:", planId, error);
