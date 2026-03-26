@@ -20,30 +20,35 @@ function GeneratingPlanContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const planId = searchParams.get("plan_id");
+  const sessionId = searchParams.get("session_id");
 
   const [status, setStatus] = useState<"loading" | "generating" | "completed" | "error">("generating");
   const [progress, setProgress] = useState(0);
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!planId) {
+    // 1. VALIDATION: Check if parameters are present and planId is a valid UUID
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    
+    if (!planId || !sessionId || !uuidRegex.test(planId)) {
+      // Small timeout to allow searchParams hydration in some Next.js edge cases
       const timer = setTimeout(() => {
-        if (!planId) {
-          toast.error("No se ha encontrado ningún plan para generar, debe completar las preguntas del asistente.");
+        if (!planId || !sessionId || !uuidRegex.test(planId)) {
+          toast.error("Acceso no autorizado o parámetros inválidos.");
           router.push("/");
         }
-      }, 2000);
+      }, 500);
       return () => clearTimeout(timer);
     }
 
-    // Progress simulation while action runs
+    // 2. Start generation process
     const interval = setInterval(() => {
       setProgress(prev => (prev < 90 ? prev + Math.random() * 5 : prev));
     }, 1500);
 
     async function startGeneration() {
       try {
-        const result = await processPlanGeneration(planId!);
+        const result = await processPlanGeneration(planId!, sessionId!);
         if (result.success) {
           setProgress(100);
           setStatus("completed");
@@ -62,7 +67,7 @@ function GeneratingPlanContent() {
     startGeneration();
 
     return () => clearInterval(interval);
-  }, [planId, router]);
+  }, [planId, sessionId, router]);
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50 flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans">
