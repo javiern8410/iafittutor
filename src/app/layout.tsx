@@ -37,6 +37,8 @@ export const metadata: Metadata = {
   }
 };
 
+import { CookieConsent } from "@/components/common/CookieConsent";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -46,6 +48,7 @@ export default function RootLayout({
     <html lang="es" className="scroll-smooth">
       <body className={`${inter.className} bg-slate-950 text-slate-50 antialiased`}>
         {children}
+        <CookieConsent />
         <Toaster />
         <Analytics />
       </body>

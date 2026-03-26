@@ -91,17 +91,16 @@ export default function WizardPage() {
             {currentQuestion.options?.map((option) => (
               <label
                 key={option.value}
-                className={`flex items-center justify-between p-4 sm:p-5 rounded-2xl border-2 transition-all cursor-pointer font-medium text-lg ${
-                  currentAnswer === option.value
-                    ? "bg-[#FFA32A] border-[#FFA32A] text-white shadow-md relative overflow-hidden"
-                    : "bg-transparent border-slate-200 text-slate-500 hover:border-[#FFA32A]/40 hover:bg-slate-50"
-                }`}
+                className={`flex items-center justify-between p-4 sm:p-5 rounded-2xl border-2 transition-all cursor-pointer font-medium text-lg ${currentAnswer === option.value
+                  ? "bg-[#FFA32A] border-[#FFA32A] text-white shadow-md relative overflow-hidden"
+                  : "bg-transparent border-slate-200 text-slate-500 hover:border-[#FFA32A]/40 hover:bg-slate-50"
+                  }`}
               >
                 {/* Subtle overlay pattern for selected state as seen in reference */}
                 {currentAnswer === option.value && (
                   <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle, #000 2px, transparent 2px)', backgroundSize: '16px 16px' }} />
                 )}
-                
+
                 <input
                   type="radio"
                   name={currentQuestion.id}
@@ -111,7 +110,7 @@ export default function WizardPage() {
                   className="hidden"
                 />
                 <span className="relative z-10">{option.label}</span>
-                
+
                 {currentAnswer === option.value && (
                   <div className="relative z-10 w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
                     <Check size={16} className="text-white" strokeWidth={3} />
@@ -154,8 +153,8 @@ export default function WizardPage() {
       case "select":
         return (
           <div className="mt-4 relative">
-            <select 
-              value={currentAnswer} 
+            <select
+              value={currentAnswer}
               onChange={(e) => setAnswer(currentQuestion.id, e.target.value)}
               className="w-full h-16 text-xl bg-white border-2 border-slate-200 focus:border-[#FFA32A] focus:ring-0 outline-none px-6 rounded-2xl text-slate-800 appearance-none font-medium transition-colors"
             >
@@ -175,27 +174,27 @@ export default function WizardPage() {
 
   return (
     <div className="min-h-screen bg-[#6D68F6] text-white flex flex-col relative overflow-hidden font-sans">
-      
+
       <div className="w-full max-w-xl mx-auto flex flex-col flex-1 px-6 pt-16 pb-12 z-10">
-        
+
         {/* Header Progress */}
         <div className="mb-8 z-10 px-2 lg:px-0">
           <div className="text-xl font-bold mb-4 tracking-wide text-white/90">
-            {currentQuestion.type === "info" 
-              ? "Información del Programa" 
+            {currentQuestion.type === "info"
+              ? "Información del Programa"
               : `Pregunta ${currentActionableStep} / ${totalActionableSteps}`}
           </div>
           <div className="w-full h-2 bg-white/20 rounded-full overflow-hidden">
-            <div 
-              className="h-full bg-[#FFA32A] rounded-full transition-all duration-500 ease-out" 
-              style={{ width: `${Math.max(5, progressPercentage)}%` }} 
+            <div
+              className="h-full bg-[#FFA32A] rounded-full transition-all duration-500 ease-out"
+              style={{ width: `${Math.max(5, progressPercentage)}%` }}
             />
           </div>
         </div>
 
         {/* Card Stack Area */}
         <div className="relative flex-1 flex flex-col mt-4 mb-8">
-          
+
           {/* Decorative background stacked cards */}
           <div className="absolute inset-x-6 -bottom-4 top-10 bg-[#5B55E2] rounded-[2.5rem] z-0" />
           <div className="absolute inset-x-12 -bottom-8 top-10 bg-[#4742BE] rounded-[2.5rem] z-0" />
@@ -210,7 +209,7 @@ export default function WizardPage() {
               exit={{ x: -30, opacity: 0 }}
               transition={{ duration: 0.3 }}
             >
-              
+
               {/* Professional Hero Image */}
               {currentQuestion.image && (
                 <div className="absolute top-0 left-0 w-full h-[220px] sm:h-[280px] rounded-t-[2.5rem] overflow-hidden z-0 pointer-events-none">
@@ -222,7 +221,7 @@ export default function WizardPage() {
 
               {/* Content Container */}
               <div className={`flex flex-col flex-1 px-6 sm:px-10 pb-8 sm:pb-10 relative z-10 ${currentQuestion.image && currentQuestion.type !== 'info' ? 'pt-[160px] sm:pt-[220px]' : currentQuestion.type === 'info' && currentQuestion.image ? 'pt-[140px] sm:pt-[200px]' : 'pt-8 sm:pt-10'}`}>
-                
+
                 {currentQuestion.type !== "info" && (
                   <h2 className={`text-3xl sm:text-4xl font-extrabold mb-8 text-slate-900 leading-[1.25] tracking-tight drop-shadow-sm ${currentQuestion.image ? 'mt-4' : ''}`}>
                     {currentQuestion.title}
@@ -234,7 +233,7 @@ export default function WizardPage() {
                 </div>
 
                 {/* Bottom Buttons pinned inside card or right at the bottom */}
-                <div className="w-full flex items-center justify-between mt-12 mb-[-20px] sm:mb-[-40px] gap-2 sm:gap-4 relative z-30">
+                <div className="w-full flex items-center justify-between mt-12 mb-[-20px] sm:mb-[-40px] lg:mb-[-20px] gap-2 sm:gap-4 relative z-30">
                   <button
                     onClick={handleBack}
                     disabled={currentStep === 0}
