@@ -5,7 +5,7 @@ import { generateFitnessPlan } from "./ai-generate";
 import { generateAndUploadPDF } from "./pdf-generate";
 import { sendFitnessPlanEmail } from "./email-send";
 
-export async function processPlanGeneration(planId: string) {
+export async function processPlanGeneration(planId: string, sessionId: string) {
   console.log(`🚀 [Generation] Starting for plan: ${planId}`);
   const supabase = createAdminClient();
 
@@ -21,7 +21,13 @@ export async function processPlanGeneration(planId: string) {
     throw new Error("No se pudo encontrar el plan para generar.");
   }
 
-  console.log(`✅ [Generation] Plan fetched. Status: ${plan.status}`);
+  // SECURITY CHECK: Verify that the provided session ID matches the one in the DB
+  if (plan.stripe_session_id !== sessionId) {
+    console.error(`❌ [Security] Unauthorized generation attempt. Expected ${plan.stripe_session_id}, got ${sessionId}`);
+    throw new Error("No estás autorizado para generar este plan.");
+  }
+
+  console.log(`✅ [Generation] Plan fetched and authorized. Status: ${plan.status}`);
 
   if (plan.status === "completed") {
     console.log("ℹ️ [Generation] Plan already completed, returning stored URL.");
