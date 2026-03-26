@@ -48,9 +48,14 @@ export function PricingSection() {
                 Lo Quiero Ahora
               </Button>
             </Link>
-            <div className="flex items-center justify-center gap-2 lg:gap-3 mt-6 lg:mt-8">
-              <Shield className="w-5 h-5 lg:w-6 lg:h-6 text-emerald-400 shrink-0" />
-              <p className="text-xs sm:text-sm text-slate-400 font-bold">Pago encriptado SSL por Stripe.</p>
+            <div className="flex flex-col items-center justify-center gap-2 lg:gap-3 mt-6 lg:mt-8">
+              <div className="flex items-center gap-2">
+                <Shield className="w-5 h-5 lg:w-6 lg:h-6 text-emerald-400 shrink-0" />
+                <p className="text-xs sm:text-sm text-slate-400 font-bold">Pago encriptado SSL por Stripe.</p>
+              </div>
+              <p className="text-[10px] sm:text-xs text-slate-500 font-medium max-w-[280px] leading-tight">
+                Tus datos biométricos están protegidos bajo cifrado de alta seguridad y no se comparten con terceros.
+              </p>
             </div>
           </div>
 
