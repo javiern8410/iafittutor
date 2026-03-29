@@ -16,6 +16,7 @@ export default function CheckoutPage() {
   const [authLoading, setAuthLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [emailSent, setEmailSent] = useState(false);
 
   const supabase = createClient();
 
@@ -51,9 +52,15 @@ export default function CheckoutPage() {
     setAuthLoading(true);
     try {
       if (isSignUp) {
-        const { error } = await supabase.auth.signUp({ email, password });
+        const { error } = await supabase.auth.signUp({ 
+          email, 
+          password,
+          options: {
+            emailRedirectTo: `${window.location.origin}/checkout`,
+          }
+        });
         if (error) throw error;
-        toast.success("Revisa tu correo para confirmar tu cuenta.");
+        setEmailSent(true);
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -171,6 +178,30 @@ export default function CheckoutPage() {
           <div className="absolute top-0 right-0 w-32 h-32 bg-[#6D68F6]/10 blur-[60px] pointer-events-none" />
 
           {!user ? (
+            emailSent ? (
+              <div className="space-y-8 relative z-10 flex flex-col items-center justify-center text-center py-6">
+                <div className="inline-block bg-[#FFA32A]/20 p-5 rounded-full mb-2 animate-pulse">
+                  <CheckCircle2 className="h-12 w-12 text-[#FFA32A]" />
+                </div>
+                <h3 className="text-3xl font-black text-white mb-2 underline decoration-[#FFA32A] decoration-4 underline-offset-8">¡Revisa tu correo!</h3>
+                <div className="space-y-3 pt-4">
+                  <p className="text-slate-400 font-medium text-lg leading-relaxed">
+                    Hemos enviado un enlace a <br/>
+                    <span className="text-white font-bold">{email}</span>
+                  </p>
+                  <p className="text-slate-500 font-medium text-sm leading-relaxed max-w-sm mx-auto">
+                    Haz clic en el enlace del correo para confirmar tu cuenta. Volverás aquí automáticamente para continuar con tu plan.
+                  </p>
+                </div>
+                <Button
+                  onClick={() => setEmailSent(false)}
+                  variant="outline"
+                  className="mt-8 border-white/10 text-slate-400 hover:text-white bg-transparent h-12 px-8 rounded-xl"
+                >
+                  Cambiar correo
+                </Button>
+              </div>
+            ) : (
             <div className="space-y-8 relative z-10">
               <div className="text-center mb-8">
                 <div className="inline-block bg-[#6D68F6]/20 p-3 rounded-full mb-6">
@@ -222,6 +253,7 @@ export default function CheckoutPage() {
                 </div>
               </div>
             </div>
+            )
           ) : (
             <div className="space-y-10 flex flex-col items-center justify-center text-center py-6 relative z-10">
               <div className="relative">
