@@ -5,7 +5,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 export async function sendFitnessPlanEmail(userEmail: string, signedPdfUrl: string) {
   try {
     const { error } = await resend.emails.send({
-      from: "AIFitTutor Team <entrenador@aifittutor.com>",
+      from: "AIFitTutor Team <info@aifittutor.com>",
       to: [userEmail],
       subject: "¡Tu revolución empieza hoy! Aquí está tu plan personalizado de 30 días 💥",
       html: `
