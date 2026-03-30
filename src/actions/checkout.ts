@@ -43,7 +43,7 @@ export async function createCheckoutSession(answers: Record<string, string>) {
     customer_email: user.email,
     line_items: [
       {
-        price: "price_1TE8xuK3G5pWZLt5eMK7N9EA", // AIFitTutor Master Plan (EUR)
+        price: "price_1TGe4nK3G5pWZLt5JwgkXMd4", // AIFitTutor Master Plan (EUR) PROD
         quantity: 1,
       },
     ],
