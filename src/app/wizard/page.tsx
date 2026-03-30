@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 import { X, Check, ArrowLeft, ArrowRight } from "lucide-react";
 import { useWizardStore } from "@/features/wizard/store";
 import { wizardQuestions } from "@/features/wizard/questions";
@@ -57,7 +58,7 @@ export default function WizardPage() {
               <span className="text-5xl font-black text-[#FFA32A] drop-shadow-sm">{bmi.toFixed(1)}</span>
               <span className="text-sm font-extrabold text-[#6D68F6] mt-1 tracking-widest">IMC</span>
             </div>
-            <h2 className="text-3xl font-extrabold text-slate-900 leading-[1.3] text-center drop-shadow-sm pt-2">{currentQuestion.title}</h2>
+            <h1 className="text-3xl font-extrabold text-slate-900 leading-[1.3] text-center drop-shadow-sm pt-2">{currentQuestion.title}</h1>
             <h3 className="text-lg font-bold text-[#6D68F6] uppercase tracking-wider bg-[#6D68F6]/10 px-6 py-2 rounded-full ring-1 ring-[#6D68F6]/20">{status}</h3>
             <p className="text-slate-500 text-center text-lg leading-relaxed max-w-md">
               Basado en tus datos, esta es tu métrica base. La usaremos para ayudarte a alcanzar tu objetivo de <strong className="text-slate-800">{answers.peso_objetivo || "?"} kg</strong>.
@@ -72,7 +73,7 @@ export default function WizardPage() {
             <div className="relative -mt-10 sm:-mt-14 w-24 h-24 sm:w-28 sm:h-28 bg-[#6D68F6] rounded-3xl shadow-[0_15px_30px_rgba(109,104,246,0.3)] flex items-center justify-center border-4 border-white rotate-[-5deg] transform hover:rotate-0 transition-all z-20">
               <Check className="text-white w-12 h-12 stroke-[3px]" />
             </div>
-            <h2 className="text-3xl font-extrabold text-slate-900 leading-[1.3] mt-4">{currentQuestion.title}</h2>
+            <h1 className="text-3xl font-extrabold text-slate-900 leading-[1.3] mt-4">{currentQuestion.title}</h1>
             <p className="text-slate-500 text-lg leading-relaxed max-w-sm">
               {currentQuestion.description || "Hemos analizado esta información para perfeccionar tu plan."}
             </p>
@@ -223,9 +224,9 @@ export default function WizardPage() {
               <div className={`flex flex-col flex-1 px-6 sm:px-10 pb-8 sm:pb-10 relative z-10 ${currentQuestion.image && currentQuestion.type !== 'info' ? 'pt-[160px] sm:pt-[220px]' : currentQuestion.type === 'info' && currentQuestion.image ? 'pt-[140px] sm:pt-[200px]' : 'pt-8 sm:pt-10'}`}>
 
                 {currentQuestion.type !== "info" && (
-                  <h2 className={`text-3xl sm:text-4xl font-extrabold mb-8 text-slate-900 leading-[1.25] tracking-tight drop-shadow-sm ${currentQuestion.image ? 'mt-4' : ''}`}>
+                  <h1 className={`text-3xl sm:text-4xl font-extrabold mb-8 text-slate-900 leading-[1.25] tracking-tight drop-shadow-sm ${currentQuestion.image ? 'mt-4' : ''}`}>
                     {currentQuestion.title}
-                  </h2>
+                  </h1>
                 )}
 
                 <div className="flex-1 w-full relative z-20">
@@ -263,6 +264,18 @@ export default function WizardPage() {
 
             </motion.div>
           </AnimatePresence>
+        </div>
+
+        {/* Footer for SEO Links */}
+        <div className="mt-4 flex flex-col items-center justify-center space-y-2 opacity-60 hover:opacity-100 transition-opacity duration-300 relative z-10 pb-4">
+          <div className="flex items-center space-x-4 text-xs font-medium text-white/70">
+            <Link href="/" className="hover:text-white transition-colors">Inicio</Link>
+            <span>•</span>
+            <Link href="/privacy" className="hover:text-white transition-colors">Privacidad</Link>
+            <span>•</span>
+            <Link href="/terms" className="hover:text-white transition-colors">Términos</Link>
+          </div>
+          <p className="text-[10px] text-white/50">&copy; {new Date().getFullYear()} AIFitTutor. Todos los derechos reservados.</p>
         </div>
 
       </div>
