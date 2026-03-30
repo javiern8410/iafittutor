@@ -57,7 +57,7 @@ export async function processPlanGeneration(planId: string, sessionId: string) {
     try {
       const { data: userData } = await supabase.auth.admin.getUserById(plan.user_id);
       const targetEmail = userData?.user?.email;
-
+      console.log("Target email:", targetEmail);
       if (!targetEmail) {
         console.warn("⚠️ [Generation] Could not determine email, skipping email send.");
       } else {

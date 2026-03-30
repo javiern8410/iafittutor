@@ -4,6 +4,8 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function sendFitnessPlanEmail(userEmail: string, signedPdfUrl: string) {
   try {
+    console.log("Sending email to:", userEmail);
+
     const { error } = await resend.emails.send({
       from: "AIFitTutor Team <info@aifittutor.com>",
       to: [userEmail],
