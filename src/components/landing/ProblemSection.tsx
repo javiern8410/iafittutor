@@ -35,7 +35,7 @@ export function ProblemSection() {
           <div className="relative h-[600px] w-full max-w-lg mx-auto lg:ml-auto">
             <div className="absolute inset-0 bg-[#6D68F6]/20 rounded-[3rem] blur-2xl transform scale-110" />
 
-            <div className="relative h-full w-full rounded-[3rem] overflow-hidden shadow-2xl border-8 border-white bg-slate-100 flex flex-col items-center justify-end pb-12 bg-[url('/images/image_ls8um3ls8um3ls8u.png')] bg-cover bg-center group">
+            <div className="relative h-full w-full rounded-[3rem] overflow-hidden shadow-2xl border-8 border-white bg-slate-100 flex flex-col items-center justify-end pb-12 bg-[url('/images/image_ls8um3ls8um3ls8u.webp')] bg-cover bg-center group">
               <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent group-hover:opacity-80 transition-opacity duration-700"></div>
 
               <div className="relative z-10 px-10 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">

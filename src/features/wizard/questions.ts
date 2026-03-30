@@ -27,7 +27,7 @@ export const wizardQuestions: WizardQuestion[] = [
       { label: "Femenino", value: "femenino" },
     ],
     required: true,
-    image: "/images/image_b00kozb00kozb00k.png",
+    image: "/images/image_b00kozb00kozb00k.webp",
   },
   {
     id: "edad",
@@ -86,7 +86,7 @@ export const wizardQuestions: WizardQuestion[] = [
       { label: "Rendimiento y resistencia física", value: "rendimiento" },
     ],
     required: true,
-    image: "/images/image_ls8um3ls8um3ls8u.png",
+    image: "/images/image_ls8um3ls8um3ls8u.webp",
   },
   {
     id: "nivel_experiencia",
@@ -147,7 +147,7 @@ export const wizardQuestions: WizardQuestion[] = [
     type: "textarea",
     placeholder: "Ej: Asma, Hipertensión, Diabetes, o 'Ninguna'.",
     required: true,
-    image: "/images/image_xtb25jxtb25jxtb2.png",
+    image: "/images/image_xtb25jxtb25jxtb2.webp",
   },
   {
     id: "condicion_cardio",
