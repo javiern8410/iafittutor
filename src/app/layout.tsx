@@ -3,14 +3,15 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next"
+import { GoogleAnalytics } from "@next/third-parties/google"
 
 const inter = Inter({ subsets: ["latin"] });
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.aifittutor.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "AIFitTutor - Tu Entrenador Personal con Inteligencia Artificial",
-  description: "Logra tu cuerpo ideal en 30 días con planes hiper-personalizados de entrenamiento y nutrición generados por IA de élite.",
+  title: "AiFitTutor: Plan de Entrenamiento Fitness con Inteligencia Artificial",
+  description: "Transforme su fitness con AiFitTutor. Nuestro plan de entrenamiento personalizado, basado en biometría e inteligencia artificial, le garantiza resultados óptimos",
   keywords: ["fitness", "entrenamiento", "inteligencia artificial", "plan de dieta", "bajar de peso", "ganar musculo"],
   authors: [{ name: "AIFitTutor Team" }],
   openGraph: {
@@ -51,6 +52,7 @@ export default function RootLayout({
         <CookieConsent />
         <Toaster />
         <Analytics />
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID || ""} />
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { TrackedWizardLink } from "@/components/common/TrackedWizardLink";
 
 export function HowItWorksSection() {
   return (
@@ -36,12 +36,12 @@ export function HowItWorksSection() {
         <div className="mt-20 md:mt-28 relative flex justify-center w-full px-2 sm:px-0">
           {/* Flare behind button */}
           <div className="absolute inset-0 bg-[#6D68F6]/40 blur-3xl transform scale-150 z-0 hidden sm:block"></div>
-          <Link href="/wizard" className="relative z-10 block w-full sm:w-auto">
+          <TrackedWizardLink location="how_it_works" className="relative z-10 block w-full sm:w-auto">
             <Button className="w-full bg-[#6D68F6] text-white hover:bg-[#5B55E2] font-black h-auto py-5 sm:py-0 sm:h-20 lg:h-24 px-6 sm:px-10 lg:px-14 text-lg sm:text-2xl lg:text-3xl rounded-2xl sm:rounded-[2rem] lg:rounded-[2.5rem] shadow-[0_20px_50px_rgba(109,104,246,0.5)] transition-all transform sm:hover:-translate-y-2 group flex items-center justify-center">
               <span className="text-center sm:text-left">Iniciar mi Transformación</span>
               <ChevronRight className="ml-2 sm:ml-4 h-6 w-6 sm:h-8 sm:w-8 lg:h-10 lg:w-10 text-white/50 group-hover:text-white group-hover:translate-x-3 transition-all shrink-0" />
             </Button>
-          </Link>
+          </TrackedWizardLink>
         </div>
       </div>
     </section>

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { TrackedWizardLink } from "@/components/common/TrackedWizardLink";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -41,11 +42,11 @@ export function Navbar() {
         <Link className={`text-sm font-bold transition-all ${isScrolled ? 'text-slate-600 hover:text-[#FFA32A]' : 'text-white/90 hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]'}`} href="#pricing">
           Precios
         </Link>
-        <Link href="/wizard">
+        <TrackedWizardLink location="navbar">
           <Button className={`bg-[#FFA32A] hover:bg-[#F29415] text-white font-bold rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-xl ${isScrolled ? 'h-11 px-6' : 'h-14 px-8 text-lg'}`}>
             Evaluarme Ahora
           </Button>
-        </Link>
+        </TrackedWizardLink>
       </nav>
     </header>
   );
