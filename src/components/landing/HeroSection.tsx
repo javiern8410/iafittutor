@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { TrackedWizardLink } from "@/components/common/TrackedWizardLink";
 
 export function HeroSection() {
   return (
@@ -28,7 +28,7 @@ export function HeroSection() {
             {/* Glowing backdrop for the main button CTA */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4/5 h-24 bg-[#FFA32A]/50 blur-3xl rounded-full z-0 pointer-events-none" />
 
-            <Link href="/wizard" className="relative z-10 block">
+            <TrackedWizardLink location="hero" className="relative z-10 block">
               <Button className="bg-[#FFA32A] hover:bg-amber-400 text-slate-900 font-black h-20 px-8 sm:px-14 text-xl sm:text-2xl rounded-[2rem] shadow-[0_20px_50px_rgba(255,163,42,0.5)] ring-4 ring-[#FFA32A]/20 transition-all transform hover:-translate-y-2 hover:scale-[1.02] group overflow-hidden">
                 <span className="relative z-10 flex items-center">
                   Diagnóstico Gratuito
@@ -37,7 +37,7 @@ export function HeroSection() {
                 {/* Reflection sweep effect */}
                 <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-20 group-hover:animate-[shimmer_1.5s_infinite]" />
               </Button>
-            </Link>
+            </TrackedWizardLink>
 
             {/* Social Proof floating below */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 opacity-90">

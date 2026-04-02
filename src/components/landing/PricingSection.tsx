@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { CheckCircle2, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { TrackedWizardLink } from "@/components/common/TrackedWizardLink";
 
 export function PricingSection() {
   return (
@@ -43,11 +43,11 @@ export function PricingSection() {
               3.99€
             </div>
             <p className="text-lg sm:text-xl text-slate-300 mb-6 lg:mb-10 font-bold block">Cobro único de por vida.</p>
-            <Link href="/wizard" className="block w-full">
+            <TrackedWizardLink location="pricing" className="block w-full">
               <Button className="w-full bg-[#FFA32A] hover:bg-amber-400 text-slate-900 font-black h-16 sm:h-20 lg:h-24 rounded-2xl lg:rounded-[2rem] text-xl sm:text-2xl lg:text-3xl transition-all shadow-[0_0_30px_rgba(255,163,42,0.5)] lg:hover:shadow-[0_0_50px_rgba(255,163,42,0.8)] transform lg:hover:-translate-y-1">
                 Lo Quiero Ahora
               </Button>
-            </Link>
+            </TrackedWizardLink>
             <div className="flex flex-col items-center justify-center gap-2 lg:gap-3 mt-6 lg:mt-8">
               <div className="flex items-center gap-2">
                 <Shield className="w-5 h-5 lg:w-6 lg:h-6 text-emerald-400 shrink-0" />
