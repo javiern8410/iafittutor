@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { X, Check, ArrowLeft, ArrowRight } from "lucide-react";
 import { useWizardStore } from "@/features/wizard/store";
 import { wizardQuestions } from "@/features/wizard/questions";
+import { sendGAEvent } from "@next/third-parties/google";
 
 export default function WizardPage() {
   const router = useRouter();
@@ -16,6 +17,12 @@ export default function WizardPage() {
 
   const totalSteps = wizardQuestions.length;
   const currentQuestion = wizardQuestions[currentStep];
+
+  useEffect(() => {
+    if (currentQuestion) {
+      sendGAEvent("event", "wizard_step_viewed", { step: currentStep + 1, question_id: currentQuestion.id });
+    }
+  }, [currentStep, currentQuestion]);
 
   const totalActionableSteps = wizardQuestions.filter((q) => q.type !== "info").length;
   const currentActionableStep = wizardQuestions
@@ -31,8 +38,8 @@ export default function WizardPage() {
     if (currentStep < totalSteps - 1) {
       setCurrentStep(currentStep + 1);
     } else {
-      router.push("/checkout");
-    }
+      sendGAEvent("event", "wizard_completed");
+      router.push("/checkout");    }
   };
 
   const handleBack = () => {
