@@ -7,6 +7,7 @@ import { CheckCircle2, Zap, ArrowRight, Download, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Suspense } from "react";
+import { sendGAEvent } from "@next/third-parties/google";
 
 export default function GeneratingPlanPage() {
   return (
@@ -53,6 +54,13 @@ function GeneratingPlanContent() {
           setProgress(100);
           setStatus("completed");
           if (result.pdfUrl) setPdfUrl(result.pdfUrl);
+          
+          sendGAEvent("event", "purchase", { 
+            transaction_id: sessionId!, 
+            value: 3.99, 
+            currency: "EUR" 
+          });
+
           toast.success("¡Plan generado y enviado por correo!");
         }
       } catch (error) {

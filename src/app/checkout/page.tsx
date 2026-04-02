@@ -8,6 +8,7 @@ import { createClient } from "@/infrastructure/supabase/client";
 import { createCheckoutSession } from "@/actions/checkout";
 import { toast } from "sonner";
 import { useWizardStore } from "@/features/wizard/store";
+import { sendGAEvent } from "@next/third-parties/google";
 
 export default function CheckoutPage() {
   const answers = useWizardStore((state) => state.answers);
@@ -96,6 +97,7 @@ export default function CheckoutPage() {
 
     try {
       setLoading(true);
+      sendGAEvent("event", "checkout_started", { value: 3.99, currency: "EUR" });
       // Initiate Stripe Checkout using the Server Action
       const { url } = await createCheckoutSession(answers);
       if (url) {
