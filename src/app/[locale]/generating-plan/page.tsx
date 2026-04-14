@@ -1,23 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useEffect, useState, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import { processPlanGeneration } from "@/actions/generation";
 import { CheckCircle2, Zap, ArrowRight, Download, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { Suspense } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
+import { useTranslations } from "next-intl";
 
 export default function GeneratingPlanPage() {
+  const t = useTranslations("GeneratingPlan");
+
   return (
-    <Suspense fallback={<div>Cargando el generador de planes...</div>}>
-      <GeneratingPlanContent />
+    <Suspense fallback={<div>{t("loading_text")}</div>}>
+      <GeneratingPlanContent t={t} />
     </Suspense>
   );
 }
 
-function GeneratingPlanContent() {
+function GeneratingPlanContent({ t }: { t: any }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const planId = searchParams.get("plan_id");
@@ -35,7 +38,7 @@ function GeneratingPlanContent() {
       // Small timeout to allow searchParams hydration in some Next.js edge cases
       const timer = setTimeout(() => {
         if (!planId || !sessionId || !uuidRegex.test(planId)) {
-          toast.error("Acceso no autorizado o parámetros inválidos.");
+          toast.error(t("error_unauthorized"));
           router.push("/");
         }
       }, 500);
@@ -61,12 +64,12 @@ function GeneratingPlanContent() {
             currency: "EUR" 
           });
 
-          toast.success("¡Plan generado y enviado por correo!");
+          toast.success(t("success_generated"));
         }
       } catch (error) {
         console.error(error);
         setStatus("error");
-        toast.error("Hubo un error al generar tu plan. Nuestro equipo ha sido notificado.");
+        toast.error(t("error_generating"));
       } finally {
         clearInterval(interval);
       }
@@ -96,8 +99,8 @@ function GeneratingPlanContent() {
             </div>
 
             <div className="space-y-4">
-              <h1 className="text-4xl font-black text-white tracking-tight">Estamos creando tu <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6D68F6] to-indigo-400">Master Plan.</span></h1>
-              <p className="text-slate-400 font-medium text-lg">Nuestra IA está calculando cada gramo y cada repetición para tu perfil.</p>
+              <h1 className="text-4xl font-black text-white tracking-tight">{t("title_creating")} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6D68F6] to-indigo-400">{t("title_creating_highlight")}</span></h1>
+              <p className="text-slate-400 font-medium text-lg">{t("subtitle")}</p>
             </div>
 
             <div className="w-full bg-white/5 rounded-full h-4 overflow-hidden border border-white/10 max-w-md mx-auto relative">
@@ -106,7 +109,7 @@ function GeneratingPlanContent() {
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <p className="text-[#6D68F6] font-black text-sm tracking-widest uppercase">{Math.round(progress)}% CALCULADO</p>
+            <p className="text-[#6D68F6] font-black text-sm tracking-widest uppercase">{Math.round(progress)}% {t("calculated")}</p>
           </div>
         )}
 
@@ -117,34 +120,34 @@ function GeneratingPlanContent() {
             </div>
 
             <div className="space-y-4">
-              <h2 className="text-4xl font-black text-white">¡Gracias por tu confianza!</h2>
-              <p className="text-slate-300 text-lg">Tu plan personalizado de 30 días ya está listo y ha sido enviado a tu correo electrónico.</p>
+              <h2 className="text-4xl font-black text-white">{t("thanks_title")}</h2>
+              <p className="text-slate-300 text-lg">{t("thanks_desc")}</p>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4 mt-10">
               <a href={pdfUrl || "#"} target="_blank" rel="noopener noreferrer" className="block">
                 <Button className="w-full h-16 bg-[#FFA32A] hover:bg-amber-400 text-slate-950 font-black rounded-2xl text-lg shadow-xl flex items-center justify-center gap-2">
-                  <Download className="h-5 w-5" /> Descargar PDF
+                  <Download className="h-5 w-5" /> {t("download_pdf")}
                 </Button>
               </a>
               <Button onClick={() => router.push("/")} variant="outline" className="h-16 border-white/10 bg-white/5 hover:bg-white/10 text-white font-bold rounded-2xl flex items-center justify-center gap-2">
-                Ir al Inicio <ArrowRight className="h-5 w-5" />
+                {t("go_home")} <ArrowRight className="h-5 w-5" />
               </Button>
             </div>
 
             <div className="flex items-center justify-center gap-3 pt-6 text-[#6D68F6]">
               <Mail className="h-5 w-5" />
-              <p className="text-sm font-black tracking-wide uppercase">Revisa tu bandeja de entrada</p>
+              <p className="text-sm font-black tracking-wide uppercase">{t("check_inbox")}</p>
             </div>
-            <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest leading-relaxed">Nota: El enlace de descarga será válido por las próximas 24 horas.</p>
+            <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest leading-relaxed">{t("download_note")}</p>
           </div>
         )}
 
         {status === "error" && (
           <div className="space-y-8 py-20">
-            <h2 className="text-3xl font-black text-red-400">Algo no salió como esperábamos.</h2>
-            <p className="text-slate-400">No te preocupes, el pago se ha procesado correctamente. Estamos intentando generar el plan manualmente y te lo enviaremos al correo en unos minutos.</p>
-            <Button onClick={() => router.push("/")} className="bg-white text-slate-950 font-black h-14 px-8 rounded-xl">Volver al Inicio</Button>
+            <h2 className="text-3xl font-black text-red-400">{t("error_title")}</h2>
+            <p className="text-slate-400">{t("error_desc")}</p>
+            <Button onClick={() => router.push("/")} className="bg-white text-slate-950 font-black h-14 px-8 rounded-xl">{t("go_home")}</Button>
           </div>
         )}
 

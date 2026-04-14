@@ -6,14 +6,19 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { X, Check, ArrowLeft, ArrowRight } from "lucide-react";
 import { useWizardStore } from "@/features/wizard/store";
-import { wizardQuestions } from "@/features/wizard/questions";
+import { getWizardQuestions } from "@/features/wizard/questions";
 import { sendGAEvent } from "@next/third-parties/google";
+import { useTranslations } from "next-intl";
 
 export default function WizardPage() {
   const router = useRouter();
   const [currentStep, setCurrentStep] = useState(0);
   const answers = useWizardStore((state) => state.answers);
   const setAnswer = useWizardStore((state) => state.setAnswer);
+
+  const t = useTranslations("Wizard");
+  const tUI = useTranslations("WizardUI");
+  const wizardQuestions = getWizardQuestions(t);
 
   const totalSteps = wizardQuestions.length;
   const currentQuestion = wizardQuestions[currentStep];
@@ -58,17 +63,17 @@ export default function WizardPage() {
         const height = parseFloat(answers.altura || "175");
         const weight = parseFloat(answers.peso_actual || "75");
         const bmi = height > 0 ? (weight / Math.pow(height / 100, 2)) : 0;
-        const status = bmi < 18.5 ? "Bajo peso" : bmi < 25 ? "Peso normal" : bmi < 30 ? "Sobrepeso" : "Obesidad";
+        const status = bmi < 18.5 ? tUI("status.underweight") : bmi < 25 ? tUI("status.normal") : bmi < 30 ? tUI("status.overweight") : tUI("status.obesity");
         return (
           <div className="space-y-6 flex flex-col items-center">
             <div className="relative -mt-12 sm:-mt-16 w-32 h-32 sm:w-40 sm:h-40 bg-white rounded-[2rem] shadow-[0_20px_40px_rgba(0,0,0,0.1)] flex flex-col items-center justify-center border-8 border-white rotate-3 transform hover:rotate-0 transition-all duration-300 z-20">
               <span className="text-5xl font-black text-[#FFA32A] drop-shadow-sm">{bmi.toFixed(1)}</span>
-              <span className="text-sm font-extrabold text-[#6D68F6] mt-1 tracking-widest">IMC</span>
+              <span className="text-sm font-extrabold text-[#6D68F6] mt-1 tracking-widest">{tUI("bmi")}</span>
             </div>
             <h1 className="text-3xl font-extrabold text-slate-900 leading-[1.3] text-center drop-shadow-sm pt-2">{currentQuestion.title}</h1>
             <h3 className="text-lg font-bold text-[#6D68F6] uppercase tracking-wider bg-[#6D68F6]/10 px-6 py-2 rounded-full ring-1 ring-[#6D68F6]/20">{status}</h3>
             <p className="text-slate-500 text-center text-lg leading-relaxed max-w-md">
-              Basado en tus datos, esta es tu métrica base. La usaremos para ayudarte a alcanzar tu objetivo de <strong className="text-slate-800">{answers.peso_objetivo || "?"} kg</strong>.
+              {tUI("bmiDescriptionBase")} <strong className="text-slate-800">{answers.peso_objetivo || "?"} kg</strong>.
             </p>
           </div>
         );
@@ -82,7 +87,7 @@ export default function WizardPage() {
             </div>
             <h1 className="text-3xl font-extrabold text-slate-900 leading-[1.3] mt-4">{currentQuestion.title}</h1>
             <p className="text-slate-500 text-lg leading-relaxed max-w-sm">
-              {currentQuestion.description || "Hemos analizado esta información para perfeccionar tu plan."}
+              {currentQuestion.description || ""}
             </p>
           </div>
         );
@@ -166,7 +171,7 @@ export default function WizardPage() {
               onChange={(e) => setAnswer(currentQuestion.id, e.target.value)}
               className="w-full h-16 text-xl bg-white border-2 border-slate-200 focus:border-[#FFA32A] focus:ring-0 outline-none px-6 rounded-2xl text-slate-800 appearance-none font-medium transition-colors"
             >
-              <option value="" disabled>Selecciona una opción</option>
+              <option value="" disabled>{tUI("selectOption")}</option>
               {currentQuestion.options?.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
@@ -189,8 +194,8 @@ export default function WizardPage() {
         <div className="mb-8 z-10 px-2 lg:px-0">
           <div className="text-xl font-bold mb-4 tracking-wide text-white/90">
             {currentQuestion.type === "info"
-              ? "Información del Programa"
-              : `Pregunta ${currentActionableStep} / ${totalActionableSteps}`}
+              ? tUI("infoTitle")
+              : `${tUI("questionPrefix")} ${currentActionableStep} / ${totalActionableSteps}`}
           </div>
           <div className="w-full h-2 bg-white/20 rounded-full overflow-hidden">
             <div
@@ -247,7 +252,7 @@ export default function WizardPage() {
                     disabled={currentStep === 0}
                     className="bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 font-bold px-4 sm:px-6 py-4 sm:py-5 rounded-[1.5rem] shadow-[0_10px_20px_rgba(0,0,0,0.05)] border-2 border-slate-200 transition-all flex items-center justify-center transform hover:-translate-y-1 flex-1 sm:flex-none"
                   >
-                    <ArrowLeft className="mr-1 sm:mr-2" size={20} /> <span className="hidden sm:inline">Atrás</span>
+                    <ArrowLeft className="mr-1 sm:mr-2" size={20} /> <span className="hidden sm:inline">{tUI("back")}</span>
                   </button>
 
                   <button
@@ -263,7 +268,7 @@ export default function WizardPage() {
                     disabled={isNextDisabled}
                     className="bg-[#FFA32A] hover:bg-[#F29415] disabled:bg-[#FFA32A]/50 disabled:cursor-not-allowed text-white font-bold px-4 sm:px-6 py-4 sm:py-5 rounded-[1.5rem] shadow-[0_10px_20px_rgba(255,163,42,0.4)] transition-all flex items-center justify-center transform hover:-translate-y-1 flex-1 sm:flex-none"
                   >
-                    <span className="hidden sm:inline">{currentStep === totalSteps - 1 ? "Finalizar" : "Siguiente"}</span> <ArrowRight className="ml-1 sm:ml-2" size={20} />
+                    <span className="hidden sm:inline">{currentStep === totalSteps - 1 ? tUI("finish") : tUI("next")}</span> <ArrowRight className="ml-1 sm:ml-2" size={20} />
                   </button>
                 </div>
 
@@ -276,13 +281,13 @@ export default function WizardPage() {
         {/* Footer for SEO Links */}
         <div className="mt-4 flex flex-col items-center justify-center space-y-2 opacity-60 hover:opacity-100 transition-opacity duration-300 relative z-10 pb-4">
           <div className="flex items-center space-x-4 text-xs font-medium text-white/70">
-            <Link href="/" className="hover:text-white transition-colors">Inicio</Link>
+            <Link href="/" className="hover:text-white transition-colors">{tUI("home")}</Link>
             <span>•</span>
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacidad</Link>
+            <Link href="/privacy" className="hover:text-white transition-colors">{tUI("privacy")}</Link>
             <span>•</span>
-            <Link href="/terms" className="hover:text-white transition-colors">Términos</Link>
+            <Link href="/terms" className="hover:text-white transition-colors">{tUI("terms")}</Link>
           </div>
-          <p className="text-[10px] text-white/50">&copy; {new Date().getFullYear()} AIFitTutor. Todos los derechos reservados.</p>
+          <p className="text-[10px] text-white/50">&copy; {new Date().getFullYear()} AIFitTutor. {tUI("rights")}</p>
         </div>
 
       </div>

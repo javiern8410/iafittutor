@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { sendGAEvent } from "@next/third-parties/google";
 
 interface TrackedWizardLinkProps extends Omit<React.ComponentPropsWithoutRef<typeof Link>, 'href'> {

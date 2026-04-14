@@ -1,8 +1,11 @@
 import { ArrowRight, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TrackedWizardLink } from "@/components/common/TrackedWizardLink";
+import { useTranslations } from "next-intl";
 
 export function HeroSection() {
+  const t = useTranslations("HeroSection");
+  
   return (
     <section className="w-full pt-32 pb-32 md:pt-40 md:pb-56 relative overflow-hidden flex flex-col items-center justify-center bg-[#6D68F6]">
       {/* Animated Ambient Orbs (Flares) */}
@@ -13,15 +16,15 @@ export function HeroSection() {
         <div className="flex flex-col items-center mt-10">
           <div className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-6 py-2.5 text-sm md:text-base font-bold text-white backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.1)] mb-10">
             <span className="flex h-3 w-3 rounded-full bg-[#FFA32A] mr-3 shadow-[0_0_15px_rgba(255,163,42,1)] animate-ping"></span>
-            Tu entrenador virtual inteligente
+            {t("badge")}
           </div>
 
           <h1 className="text-[3.5rem] leading-[1.05] sm:text-7xl font-black tracking-tighter md:text-8xl lg:text-[6rem] text-white pb-4 drop-shadow-[0_10px_30px_rgba(0,0,0,0.2)]">
-            Diseña tu <br className="hidden sm:block" /> cuerpo ideal en <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFA32A] to-amber-300 drop-shadow-none">30 días</span>.
+            {t("title_part1")} <br className="hidden sm:block" /> {t("title_part2")} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFA32A] to-amber-300 drop-shadow-none">{t("title_highlight")}</span>.
           </h1>
 
           <p className="mx-auto max-w-3xl text-indigo-100/90 text-xl md:text-2xl leading-relaxed font-medium drop-shadow-md mt-6 mb-12">
-            Un plan estratégico de recomposición corporal al milímetro. Basado cien por ciento en ciencia y ejecutado al instante por Inteligencia Artificial.
+            {t("subtitle")}
           </p>
 
           <div className="relative">
@@ -31,7 +34,7 @@ export function HeroSection() {
             <TrackedWizardLink location="hero" className="relative z-10 block">
               <Button className="bg-[#FFA32A] hover:bg-amber-400 text-slate-900 font-black h-20 px-8 sm:px-14 text-xl sm:text-2xl rounded-[2rem] shadow-[0_20px_50px_rgba(255,163,42,0.5)] ring-4 ring-[#FFA32A]/20 transition-all transform hover:-translate-y-2 hover:scale-[1.02] group overflow-hidden">
                 <span className="relative z-10 flex items-center">
-                  Diagnóstico Gratuito
+                  {t("cta")}
                   <ArrowRight className="ml-3 h-8 w-8 group-hover:translate-x-2 transition-transform" />
                 </span>
                 {/* Reflection sweep effect */}
@@ -55,7 +58,7 @@ export function HeroSection() {
                   <Star className="w-5 h-5 fill-current" />
                   <Star className="w-5 h-5 fill-current" />
                 </div>
-                <p className="text-sm text-indigo-100 font-bold mt-1 tracking-wide shadow-black drop-shadow-md">Más de +5,000 transformaciones logradas</p>
+                <p className="text-sm text-indigo-100 font-bold mt-1 tracking-wide shadow-black drop-shadow-md">{t("proof")}</p>
               </div>
             </div>
           </div>
