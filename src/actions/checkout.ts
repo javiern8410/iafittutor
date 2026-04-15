@@ -8,7 +8,10 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
   apiVersion: "2026-02-25.clover",
 });
 
-export async function createCheckoutSession(answers: Record<string, string>) {
+export async function createCheckoutSession(
+  answers: Record<string, string>,
+  locale: string = "es"
+) {
   // 1. Validate auth
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -17,14 +20,14 @@ export async function createCheckoutSession(answers: Record<string, string>) {
     throw new Error("Must be logged in to create a checkout session");
   }
 
-  // 2. Save Plan to DB as 'pending'
-  // This ensures the answers are not lost if metadata limit is reached
+  // 2. Save Plan to DB as 'pending' (including locale for generation)
   const { data: plan, error: dbError } = await supabase
     .from("fitness_plans")
     .insert({
       user_id: user.id,
       status: "pending",
       survey_answers: answers,
+      locale,
     })
     .select("id")
     .single();
@@ -43,17 +46,18 @@ export async function createCheckoutSession(answers: Record<string, string>) {
     customer_email: user.email,
     line_items: [
       {
-        price: "price_1TGe4nK3G5pWZLt5JwgkXMd4", // AIFitTutor Master Plan (EUR) PROD
+        price: process.env.STRIPE_ITEM_PRICE_ID, // AIFitTutor Master Plan (EUR) PROD
         quantity: 1,
       },
     ],
     metadata: {
       userId: user.id,
-      planId: plan.id, // Store for webhook use
+      planId: plan.id,
+      locale,
     },
     mode: "payment",
-    success_url: `${domain}/generating-plan?session_id={CHECKOUT_SESSION_ID}&plan_id=${plan.id}`,
-    cancel_url: `${domain}/checkout`,
+    success_url: `${domain}/${locale}/generating-plan?session_id={CHECKOUT_SESSION_ID}&plan_id=${plan.id}`,
+    cancel_url: `${domain}/${locale}/checkout`,
   });
 
   // 4. Update the plan with the session ID for extra safety

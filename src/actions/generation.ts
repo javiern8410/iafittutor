@@ -34,6 +34,10 @@ export async function processPlanGeneration(planId: string, sessionId: string) {
     return { success: true, alreadyDone: true, pdfUrl: plan.pdf_url as string | undefined };
   }
 
+  // Read locale stored at checkout time (fallback to "es")
+  const locale: string = (plan.locale as string) || "es";
+  console.log(`🌐 [Generation] Locale: ${locale}`);
+
   try {
     // 2. AI TEXT GENERATION
     const answers = plan.survey_answers as Record<string, string> | null;
@@ -42,7 +46,7 @@ export async function processPlanGeneration(planId: string, sessionId: string) {
     }
 
     console.log("🤖 [Generation] Calling AI to generate plan text...");
-    const planText = await generateFitnessPlan(answers);
+    const planText = await generateFitnessPlan(answers, locale);
     console.log(`✅ [Generation] AI text generated. Length: ${planText?.length ?? 0} chars`);
 
     // 3. PDF GENERATION & STORAGE UPLOAD
@@ -50,7 +54,7 @@ export async function processPlanGeneration(planId: string, sessionId: string) {
     if (!planText) {
       throw new Error("No se pudo generar el texto del plan.");
     }
-    const signedUrl = await generateAndUploadPDF(planText, plan.user_id);
+    const signedUrl = await generateAndUploadPDF(planText, plan.user_id, locale);
     console.log(`✅ [Generation] PDF uploaded. Signed URL: ${signedUrl?.substring(0, 80)}...`);
 
     // 4. SEND EMAIL VIA RESEND (non-blocking)
