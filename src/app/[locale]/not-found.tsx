@@ -1,12 +1,10 @@
 import { Link } from "@/i18n/routing";
 import { ArrowLeft, SearchX } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, getLocale } from "next-intl/server";
 
-export default async function NotFoundPage(
-  props: { params: Promise<{ locale: string }> }
-) {
-  const { locale } = await props.params;
+export default async function NotFoundPage() {
+  const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "NotFound" });
 
   return (
