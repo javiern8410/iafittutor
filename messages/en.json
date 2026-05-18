@@ -399,6 +399,12 @@
     "description": "We could not find the page you are looking for. The link may be broken or the page may have been moved.",
     "back_home": "Back to Home"
   },
+  "ErrorPage": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Our team has been notified.",
+    "reset": "Try again",
+    "back_home": "Back to Home"
+  },
   "CookieConsent": {
     "description": "We use cookies to optimize your experience and analyze AIFitTutor traffic. By continuing to browse, you agree to our",
     "privacy_link": "cookie and privacy policy",
