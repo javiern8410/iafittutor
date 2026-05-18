@@ -74,7 +74,7 @@ export async function processPlanGeneration(planId: string, sessionId: string): 
       const { data: userData } = await supabase.auth.admin.getUserById(plan.user_id);
       const targetEmail = userData?.user?.email;
       if (targetEmail) {
-        await sendFitnessPlanEmail(targetEmail, signedUrl);
+        await sendFitnessPlanEmail(targetEmail, signedUrl, locale);
       } else {
         console.warn("[Generation] Could not determine email, skipping email send.");
       }
