@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState, Suspense } from "react";
+import { useEffect, useState, Suspense, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/routing";
 import { processPlanGeneration } from "@/actions/generation";
+import { getPlanStatus } from "@/actions/check-status";
 import { CheckCircle2, Zap, ArrowRight, Download, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -26,16 +27,37 @@ function GeneratingPlanContent({ t }: { t: any }) {
   const planId = searchParams.get("plan_id");
   const sessionId = searchParams.get("session_id");
 
-  const [status, setStatus] = useState<"loading" | "generating" | "completed" | "error">("generating");
+  const [status, setStatus] = useState<"generating" | "completed" | "error">("generating");
   const [progress, setProgress] = useState(0);
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
 
+  const completedRef = useRef(false);
+
+  const finishWithSuccess = (url?: string) => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    setProgress(100);
+    setStatus("completed");
+    if (url) setPdfUrl(url);
+    sendGAEvent("event", "purchase", {
+      transaction_id: sessionId!,
+      value: 3.99,
+      currency: "EUR",
+    });
+    toast.success(t("success_generated"));
+  };
+
+  const finishWithError = () => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    setStatus("error");
+    toast.error(t("error_generating"));
+  };
+
   useEffect(() => {
-    // 1. VALIDATION: Check if parameters are present and planId is a valid UUID
     const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-    
+
     if (!planId || !sessionId || !uuidRegex.test(planId)) {
-      // Small timeout to allow searchParams hydration in some Next.js edge cases
       const timer = setTimeout(() => {
         if (!planId || !sessionId || !uuidRegex.test(planId)) {
           toast.error(t("error_unauthorized"));
@@ -45,39 +67,55 @@ function GeneratingPlanContent({ t }: { t: any }) {
       return () => clearTimeout(timer);
     }
 
-    // 2. Start generation process
-    const interval = setInterval(() => {
+    const progressInterval = setInterval(() => {
       setProgress(prev => (prev < 90 ? prev + Math.random() * 5 : prev));
     }, 1500);
+
+    let pollInterval: ReturnType<typeof setInterval> | null = null;
 
     async function startGeneration() {
       try {
         const result = await processPlanGeneration(planId!, sessionId!);
-        if (result.success) {
-          setProgress(100);
-          setStatus("completed");
-          if (result.pdfUrl) setPdfUrl(result.pdfUrl);
-          
-          sendGAEvent("event", "purchase", { 
-            transaction_id: sessionId!, 
-            value: 3.99, 
-            currency: "EUR" 
-          });
 
-          toast.success(t("success_generated"));
+        if ("alreadyClaimed" in result) {
+          pollInterval = setInterval(async () => {
+            try {
+              const poll = await getPlanStatus(planId!, sessionId!);
+              if (poll.status === "completed") {
+                clearInterval(pollInterval!);
+                clearInterval(progressInterval);
+                finishWithSuccess(poll.pdfUrl);
+              } else if (poll.status === "error") {
+                clearInterval(pollInterval!);
+                clearInterval(progressInterval);
+                finishWithError();
+              }
+            } catch {
+              clearInterval(pollInterval!);
+              clearInterval(progressInterval);
+              finishWithError();
+            }
+          }, 3000);
+          return;
+        }
+
+        if (result.success) {
+          clearInterval(progressInterval);
+          finishWithSuccess(result.pdfUrl);
         }
       } catch (error) {
         console.error(error);
-        setStatus("error");
-        toast.error(t("error_generating"));
-      } finally {
-        clearInterval(interval);
+        clearInterval(progressInterval);
+        finishWithError();
       }
     }
 
     startGeneration();
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(progressInterval);
+      if (pollInterval) clearInterval(pollInterval);
+    };
   }, [planId, sessionId, router]);
 
   return (
