@@ -48,7 +48,7 @@ export async function createCheckoutSession(
 
   // 3. Create Stripe Checkout Session
   const headersList = await headers();
-  const domain = headersList.get("origin") || "http://localhost:3000";
+  const domain = process.env.NEXT_PUBLIC_SITE_URL || headersList.get("origin") || "http://localhost:3000";
 
   const session = await stripe.checkout.sessions.create({
     payment_method_types: ["card"],

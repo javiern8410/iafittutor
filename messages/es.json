@@ -394,6 +394,11 @@
     "footer_copy": "© 2026 AIFitTutor. Todos los derechos reservados.",
     "footer_contact": "Soporte: master@aifittutor.com"
   },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "description": "No encontramos la página que buscas. Es posible que el enlace esté roto o que la página haya sido movida.",
+    "back_home": "Volver al Inicio"
+  },
   "CookieConsent": {
     "description": "Utilizamos cookies para optimizar tu experiencia y analizar el tráfico de AIFitTutor. Al continuar navegando, aceptas nuestra",
     "privacy_link": "política de cookies y privacidad",

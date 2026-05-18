@@ -4,34 +4,13 @@ import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 import { createServerClient } from '@supabase/ssr';
 
-// Simple in-memory rate limiting mechanism for PoC (for production use Upstash/Redis)
-const rateLimitMap = new Map<string, { count: number; lastReset: number }>();
-const LIMIT = 100; // max requests per window
-const WINDOW_MS = 60 * 1000; // 1 minute window
-
 const intlMiddleware = createMiddleware(routing);
 
 export default async function middleware(request: NextRequest) {
-  // 1. Rate Limiting (DDoS Protection measure on API routes)
-  if (request.nextUrl.pathname.startsWith('/api')) {
-    const ip = request.headers.get("x-forwarded-for") ?? '127.0.0.1';
-    const now = Date.now();
-    const mapData = rateLimitMap.get(ip);
-    
-    if (!mapData || now - mapData.lastReset > WINDOW_MS) {
-      rateLimitMap.set(ip, { count: 1, lastReset: now });
-    } else {
-      if (mapData.count >= LIMIT) {
-        return new NextResponse('Too Many Requests. Rate limit exceeded.', { status: 429 });
-      }
-      mapData.count++;
-    }
-  }
-
-  // 2. next-intl middleware
+  // 1. next-intl middleware
   let response = intlMiddleware(request);
 
-  // 3. Supabase Session Management
+  // 2. Supabase Session Management
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -52,7 +31,7 @@ export default async function middleware(request: NextRequest) {
 
   await supabase.auth.getUser();
 
-  // 4. Security Headers
+  // 3. Security Headers
   response.headers.set('X-DNS-Prefetch-Control', 'on');
   response.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
   response.headers.set('X-Frame-Options', 'SAMEORIGIN');
