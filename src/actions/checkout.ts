@@ -8,6 +8,8 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
   apiVersion: "2026-02-25.clover",
 });
 
+const MIN_REQUIRED_ANSWERS = ["genero", "edad", "altura", "peso_actual", "objetivo_principal"];
+
 export async function createCheckoutSession(
   answers: Record<string, string>,
   locale: string = "es"
@@ -20,7 +22,14 @@ export async function createCheckoutSession(
     throw new Error("Must be logged in to create a checkout session");
   }
 
-  // 2. Save Plan to DB as 'pending' (including locale for generation)
+  // 2. Validate answers exist (prevents race condition with Zustand hydration)
+  const missingFields = MIN_REQUIRED_ANSWERS.filter((f) => !answers[f]);
+  if (missingFields.length > 0) {
+    console.error("[Checkout] Missing required answers:", missingFields);
+    throw new Error("No se encontraron tus respuestas del cuestionario. Por favor, vuelve a realizar el diagnóstico.");
+  }
+
+  // 3. Save Plan to DB as 'pending' (including locale for generation)
   const { data: plan, error: dbError } = await supabase
     .from("fitness_plans")
     .insert({

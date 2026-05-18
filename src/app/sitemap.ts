@@ -1,30 +1,27 @@
-import { MetadataRoute } from 'next'
+import { MetadataRoute } from "next";
+
+const SITE_URL = "https://www.aifittutor.com";
+const locales = ["en", "es"] as const;
+
+const routes: { path: string; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; priority: number }[] = [
+  { path: "", changeFrequency: "yearly", priority: 1 },
+  { path: "/wizard", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/terms", changeFrequency: "yearly", priority: 0.5 },
+  { path: "/privacy", changeFrequency: "yearly", priority: 0.5 },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: 'https://www.aifittutor.com',
+  return routes.flatMap((route) => {
+    const languages = Object.fromEntries(
+      locales.map((l) => [l, `${SITE_URL}/${l}${route.path}`])
+    ) as Record<string, string>;
+
+    return locales.map((locale) => ({
+      url: `${SITE_URL}/${locale}${route.path}`,
       lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 1,
-    },
-    {
-      url: 'https://www.aifittutor.com/wizard',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://www.aifittutor.com/terms',
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.5,
-    },
-    {
-      url: 'https://www.aifittutor.com/privacy',
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.5,
-    },
-  ]
+      changeFrequency: route.changeFrequency,
+      priority: locale === "en" ? route.priority : route.priority - 0.1,
+      alternates: { languages },
+    }));
+  });
 }

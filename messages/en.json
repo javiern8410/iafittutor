@@ -280,6 +280,7 @@
     "error_google": "Error connecting with Google.",
     "error_login_first": "You must log in first.",
     "error_payment": "Error processing payment. Check Stripe configuration.",
+    "error_answers_missing": "Your answers are not available. Redirecting to the questionnaire...",
     "title_ready": "Your Plan is ",
     "title_ready_highlight": "Ready.",
     "subtitle": "Our artificial intelligence has processed your answers to calculate exactly what your body needs today.",
@@ -392,6 +393,11 @@
     "footer_doc": "Privacy Policy",
     "footer_copy": "© 2026 AIFitTutor. All rights reserved.",
     "footer_contact": "Support: master@aifittutor.com"
+  },
+  "CookieConsent": {
+    "description": "We use cookies to optimize your experience and analyze AIFitTutor traffic. By continuing to browse, you agree to our",
+    "privacy_link": "cookie and privacy policy",
+    "accept": "Accept"
   },
   "Metadata": {
     "title": "AiFitTutor: Your Custom Training Plan with Artificial Intelligence",

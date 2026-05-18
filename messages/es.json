@@ -280,6 +280,7 @@
     "error_google": "Error al conectar con Google.",
     "error_login_first": "Debes iniciar sesión primero.",
     "error_payment": "Error al procesar el pago. Revisa las configuraciones de Stripe.",
+    "error_answers_missing": "Tus respuestas no están disponibles. Redirigiendo al cuestionario...",
     "title_ready": "Tu Plan está ",
     "title_ready_highlight": "Listo.",
     "subtitle": "Nuestra inteligencia artificial ha procesado tus respuestas para calcular exactamente lo que tu cuerpo necesita hoy.",
@@ -392,6 +393,11 @@
     "footer_doc": "Política de Privacidad",
     "footer_copy": "© 2026 AIFitTutor. Todos los derechos reservados.",
     "footer_contact": "Soporte: master@aifittutor.com"
+  },
+  "CookieConsent": {
+    "description": "Utilizamos cookies para optimizar tu experiencia y analizar el tráfico de AIFitTutor. Al continuar navegando, aceptas nuestra",
+    "privacy_link": "política de cookies y privacidad",
+    "accept": "Aceptar"
   },
   "Metadata": {
     "title": "AiFitTutor: Tu Plan de Entrenamiento a Medida con Inteligencia Artificial",

@@ -1,7 +1,10 @@
 import { generateText } from "ai";
 import { createOpenAI } from "@ai-sdk/openai";
+import * as Sentry from "@sentry/nextjs";
 import fs from "fs";
 import path from "path";
+
+const DEFAULT_MODEL = "openai/gpt-4o";
 
 // Vercel AI Gateway - OpenAI-compatible provider
 const aiGateway = createOpenAI({
@@ -19,9 +22,8 @@ async function savePlanMarkdown(text: string) {
     }
     const filePath = path.join(debugDir, "last-plan.md");
     fs.writeFileSync(filePath, text, "utf8");
-    console.log(`📝 [Debug] Plan saved to: ${filePath}`);
   } catch (err) {
-    console.error("❌ [Debug] Failed to save plan markdown:", err);
+    console.error("[Debug] Failed to save plan markdown:", err);
   }
 }
 
@@ -222,7 +224,7 @@ export async function generateFitnessPlan(
 
   try {
     const { text } = await generateText({
-      model: aiGateway(process.env.AI_MODEL || "openai/gpt-oss-20b"),
+      model: aiGateway(process.env.AI_MODEL || DEFAULT_MODEL),
       system: systemPrompt,
       prompt: userPrompt,
       temperature: 0.7,
@@ -231,8 +233,11 @@ export async function generateFitnessPlan(
     await savePlanMarkdown(text);
     return text;
   } catch (error) {
-    console.error("AI Generation failed, using Mock Plan for development:", error);
-    await savePlanMarkdown(prompts.mock);
-    return prompts.mock;
+    Sentry.captureException(error, {
+      tags: { action: "ai_generate_fitness_plan" },
+      extra: { locale, hasAnswers: Object.keys(answers).length },
+    });
+    console.error("[AI] Generation failed:", error);
+    throw new Error("La generación del plan por IA ha fallado. Inténtalo de nuevo más tarde.");
   }
 }

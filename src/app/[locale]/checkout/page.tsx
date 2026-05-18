@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useParams } from "next/navigation";
+import { useState, useEffect, useRef } from "react";
+import { useParams, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { CheckCircle2, Lock, ShieldCheck, Dumbbell, Activity, ChevronRight, Zap } from "lucide-react";
+import { CheckCircle2, Lock, ShieldCheck, Dumbbell, Activity, ChevronRight, Zap, ArrowLeft } from "lucide-react";
 import { createClient } from "@/infrastructure/supabase/client";
 import { createCheckoutSession } from "@/actions/checkout";
 import { toast } from "sonner";
@@ -12,18 +12,51 @@ import { useWizardStore } from "@/features/wizard/store";
 import { sendGAEvent } from "@next/third-parties/google";
 import { useTranslations } from "next-intl";
 
+const MIN_REQUIRED_ANSWERS = ["genero", "edad", "altura", "peso_actual", "objetivo_principal"];
+
+function hasMinimumAnswers(answers: Record<string, string>) {
+  return MIN_REQUIRED_ANSWERS.every((k) => answers[k]?.trim());
+}
+
 export default function CheckoutPage() {
   const t = useTranslations("Checkout");
   const { locale } = useParams<{ locale: string }>();
+  const router = useRouter();
   const answers = useWizardStore((state) => state.answers);
+  const [hydrated, setHydrated] = useState(false);
   const [user, setUser] = useState<{ email?: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const [authLoading, setAuthLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailSent, setEmailSent] = useState(false);
+  const answersValid = useRef(false);
 
   const supabase = createClient();
+
+  // Wait for Zustand persist hydration and validate answers
+  useEffect(() => {
+    const unsub = useWizardStore.persist.onFinishHydration(() => {
+      setHydrated(true);
+    });
+
+    if (useWizardStore.persist.hasHydrated()) {
+      setHydrated(true);
+    }
+
+    return () => unsub();
+  }, []);
+
+  useEffect(() => {
+    if (hydrated) {
+      answersValid.current = hasMinimumAnswers(answers);
+      if (!answersValid.current) {
+        // Only redirect if not already on the way back
+        toast.error(t("error_answers_missing") || "Tus respuestas no están disponibles. Por favor, realiza el diagnóstico primero.");
+        router.replace(`/${locale}/wizard`);
+      }
+    }
+  }, [hydrated, answers, locale, router, t]);
 
   useEffect(() => {
     async function checkUser() {
@@ -38,7 +71,6 @@ export default function CheckoutPage() {
     }
     checkUser();
 
-    // Auth state listener
     const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user || null);
     });
@@ -61,7 +93,7 @@ export default function CheckoutPage() {
           email,
           password,
           options: {
-            emailRedirectTo: `${window.location.origin}/checkout`,
+            emailRedirectTo: `${window.location.origin}/${locale}/checkout`,
           }
         });
         if (error) throw error;
@@ -84,7 +116,7 @@ export default function CheckoutPage() {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: window.location.origin + '/checkout',
+          redirectTo: `${window.location.origin}/${locale}/checkout`,
         },
       });
       if (error) throw error;
@@ -96,6 +128,12 @@ export default function CheckoutPage() {
   const handlePayment = async () => {
     if (!user) {
       toast.error(t("error_login_first"));
+      return;
+    }
+
+    if (!hasMinimumAnswers(answers)) {
+      toast.error(t("error_answers_missing") || "Tus respuestas no están disponibles. Vuelve al cuestionario.");
+      router.replace(`/${locale}/wizard`);
       return;
     }
 
@@ -115,7 +153,7 @@ export default function CheckoutPage() {
     }
   };
 
-  if (loading && !user) {
+  if (!hydrated || (loading && !user)) {
     return (
       <div className="min-h-screen bg-slate-950 flex items-center justify-center">
         <Activity className="h-10 w-10 text-[#6D68F6] animate-pulse" />
