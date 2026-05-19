@@ -1,29 +1,28 @@
 "use client";
 
-import { usePathname, useRouter } from "@/i18n/routing";
-import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { usePathname } from "@/i18n/routing";
+import { useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Globe } from "lucide-react";
+import { useLocale } from "next-intl";
 
 export function LanguageSwitcher({ isScrolled }: { isScrolled: boolean }) {
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
   const pathname = usePathname();
+  const locale = useLocale();
 
   const handleLanguageChange = () => {
-    // If we're on /en/xxx, switch to /es/xxx
-    // If we're on /es/xxx, switch to /en/xxx
-    // We assume next-intl locale exists at the start of the pathname
-    const newLocale = pathname.startsWith('/en') ? 'es' : 'en';
-    const cleanPath = pathname.replace(/^\/(en|es)/, '') || '/';
-    
+    const newLocale = locale === "en" ? "es" : "en";
+    const cleanPath = pathname || "/";
+
     startTransition(() => {
-      // This sets the cookie and navigates natively because of next-intl middleware
       router.replace(`/${newLocale}${cleanPath}`);
     });
   };
 
-  const currentLang = pathname.startsWith('/en') ? 'EN' : 'ES';
+  const currentLang = locale === "en" ? "EN" : "ES";
 
   return (
     <Button 
