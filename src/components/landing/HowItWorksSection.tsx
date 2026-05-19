@@ -1,10 +1,10 @@
 import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TrackedWizardLink } from "@/components/common/TrackedWizardLink";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
-export function HowItWorksSection() {
-  const t = useTranslations("HowItWorksSection");
+export async function HowItWorksSection() {
+  const t = await getTranslations("HowItWorksSection");
 
   return (
     <section id="how-it-works" className="w-full py-32 bg-slate-50 relative overflow-hidden">

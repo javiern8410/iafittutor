@@ -1,10 +1,10 @@
 import { ArrowRight, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TrackedWizardLink } from "@/components/common/TrackedWizardLink";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
-export function HeroSection() {
-  const t = useTranslations("HeroSection");
+export async function HeroSection() {
+  const t = await getTranslations("HeroSection");
   
   return (
     <section className="w-full pt-32 pb-32 md:pt-40 md:pb-56 relative overflow-hidden flex flex-col items-center justify-center bg-[#6D68F6]">

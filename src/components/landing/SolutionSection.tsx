@@ -1,8 +1,8 @@
 import { Brain, Dumbbell, Activity } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
-export function SolutionSection() {
-  const t = useTranslations("SolutionSection");
+export async function SolutionSection() {
+  const t = await getTranslations("SolutionSection");
   return (
     <section id="solution" className="w-full py-32 sm:py-48 bg-[#5B55E2] relative overflow-hidden">
       {/* Ambient Glows */}

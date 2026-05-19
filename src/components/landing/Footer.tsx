@@ -1,8 +1,8 @@
 import { Zap } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
-export function Footer() {
-  const t = useTranslations("Footer");
+export async function Footer() {
+  const t = await getTranslations("Footer");
   return (
     <footer className="bg-slate-900 border-t border-slate-800 py-16 flex flex-col sm:flex-row items-center justify-between px-6 lg:px-20 text-slate-500">
       <div className="flex items-center gap-3 mb-6 sm:mb-0">

@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 
-const SITE_URL = "https://www.aifittutor.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.aifittutor.com";
 const locales = ["en", "es"] as const;
 
 const routes: { path: string; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; priority: number }[] = [
@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/${locale}${route.path}`,
       lastModified: new Date(),
       changeFrequency: route.changeFrequency,
-      priority: locale === "en" ? route.priority : route.priority - 0.1,
+      priority: route.priority,
       alternates: { languages },
     }));
   });

@@ -1,10 +1,10 @@
 import { CheckCircle2, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TrackedWizardLink } from "@/components/common/TrackedWizardLink";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
-export function PricingSection() {
-  const t = useTranslations("PricingSection");
+export async function PricingSection() {
+  const t = await getTranslations("PricingSection");
   return (
     <section id="pricing" className="w-full py-20 lg:py-48 bg-white relative overflow-hidden">
       <div className="container px-4 md:px-6 mx-auto max-w-6xl relative z-10">

@@ -1,8 +1,8 @@
 import { Zap, Activity, Target } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
-export function ProblemSection() {
-  const t = useTranslations("ProblemSection");
+export async function ProblemSection() {
+  const t = await getTranslations("ProblemSection");
   return (
     <section id="problem" className="w-full py-24 md:py-32 bg-white relative">
       <div className="container px-4 md:px-6 mx-auto max-w-6xl">
