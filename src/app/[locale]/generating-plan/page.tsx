@@ -21,7 +21,7 @@ export default function GeneratingPlanPage() {
   );
 }
 
-function GeneratingPlanContent({ t }: { t: any }) {
+function GeneratingPlanContent({ t }: { t: ReturnType<typeof useTranslations<"GeneratingPlan">> }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const planId = searchParams.get("plan_id");
@@ -163,11 +163,13 @@ function GeneratingPlanContent({ t }: { t: any }) {
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4 mt-10">
-              <a href={pdfUrl || "#"} target="_blank" rel="noopener noreferrer" className="block">
-                <Button className="w-full h-16 bg-[#FFA32A] hover:bg-amber-400 text-slate-950 font-black rounded-2xl text-lg shadow-xl flex items-center justify-center gap-2">
-                  <Download className="h-5 w-5" /> {t("download_pdf")}
-                </Button>
-              </a>
+              {pdfUrl && (
+                <a href={pdfUrl} target="_blank" rel="noopener noreferrer" className="block">
+                  <Button className="w-full h-16 bg-[#FFA32A] hover:bg-amber-400 text-slate-950 font-black rounded-2xl text-lg shadow-xl flex items-center justify-center gap-2">
+                    <Download className="h-5 w-5" /> {t("download_pdf")}
+                  </Button>
+                </a>
+              )}
               <Button onClick={() => router.push("/")} variant="outline" className="h-16 border-white/10 bg-white/5 hover:bg-white/10 text-white font-bold rounded-2xl flex items-center justify-center gap-2">
                 {t("go_home")} <ArrowRight className="h-5 w-5" />
               </Button>

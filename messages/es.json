@@ -267,6 +267,7 @@
       "obesity": "Obesidad"
     },
     "bmiDescriptionBase": "Basado en tus datos, esta es tu métrica base. La usaremos para ayudarte a alcanzar tu objetivo de",
+    "close": "Salir del cuestionario",
     "selectOption": "Selecciona una opción",
     "home": "Inicio",
     "privacy": "Privacidad",
@@ -308,7 +309,9 @@
     "auth_as": "Estás autenticado como",
     "processing_session": "Procesando Sesión...",
     "pay_and_generate": "Pagar y Generar Plan",
-    "digital_generation": "Generación Digital con Garantía de Satisfacción"
+    "digital_generation": "Generación Digital con Garantía de Satisfacción",
+    "email_placeholder": "tucorreo@ejemplo.com",
+    "footer_copyright": "© 2026 AIFitTutor Master Plan"
   },
   "GeneratingPlan": {
     "loading_text": "Cargando el generador de planes...",

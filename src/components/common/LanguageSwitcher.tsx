@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter } from "@/i18n/routing";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Globe } from "lucide-react";

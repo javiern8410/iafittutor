@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, Link } from "@/i18n/routing";
 import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
 import { X, Check, ArrowLeft, ArrowRight } from "lucide-react";
 import { useWizardStore } from "@/features/wizard/store";
 import { getWizardQuestions } from "@/features/wizard/questions";
@@ -258,7 +257,7 @@ export default function WizardPage() {
                   <button
                     onClick={handleClose}
                     className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full bg-slate-100/90 backdrop-blur hover:bg-red-100 text-slate-400 hover:text-red-500 border-4 border-white shadow-xl flex items-center justify-center transition-all transform hover:scale-110"
-                    aria-label="Salir del cuestionario"
+                    aria-label={tUI("close")}
                   >
                     <X size={28} strokeWidth={3} />
                   </button>

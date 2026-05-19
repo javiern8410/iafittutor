@@ -1,9 +1,11 @@
 "use client";
 
+import { useEffect } from "react";
 import { Link } from "@/i18n/routing";
 import { ArrowLeft, RefreshCw, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
+import * as Sentry from "@sentry/nextjs";
 
 export default function ErrorPage({
   error,
@@ -13,6 +15,10 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   const t = useTranslations("ErrorPage");
+
+  useEffect(() => {
+    Sentry.captureException(error);
+  }, [error]);
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50 flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans">

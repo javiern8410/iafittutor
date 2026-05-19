@@ -274,7 +274,7 @@ export default function CheckoutPage() {
                       <label className="text-[10px] font-black text-slate-500 uppercase ml-2 tracking-widest">{t("email_label")}</label>
                       <Input
                         type="email"
-                        placeholder="tucorreo@ejemplo.com"
+                        placeholder={t("email_placeholder")}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         className="bg-slate-950/50 border-white/10 h-14 rounded-xl text-white font-medium focus:border-[#6D68F6]/50 focus:ring-[#6D68F6]/20"
@@ -334,7 +334,7 @@ export default function CheckoutPage() {
       </div>
 
       <footer className="mt-20 text-slate-600 font-bold text-xs uppercase tracking-[0.3em] relative z-10 opacity-50">
-        © 2026 AIFitTutor Master Plan
+        {t("footer_copyright")}
       </footer>
     </div>
   );

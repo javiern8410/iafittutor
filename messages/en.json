@@ -267,6 +267,7 @@
       "obesity": "Obesity"
     },
     "bmiDescriptionBase": "Based on your data, this is your baseline metric. We will use it to help you reach your goal of",
+    "close": "Exit questionnaire",
     "selectOption": "Select an option",
     "home": "Home",
     "privacy": "Privacy",
@@ -308,7 +309,9 @@
     "auth_as": "You are authenticated as",
     "processing_session": "Processing Session...",
     "pay_and_generate": "Pay and Generate Plan",
-    "digital_generation": "Digital Generation with Satisfaction Guarantee"
+    "digital_generation": "Digital Generation with Satisfaction Guarantee",
+    "email_placeholder": "youremail@example.com",
+    "footer_copyright": "© 2026 AIFitTutor Master Plan"
   },
   "GeneratingPlan": {
     "loading_text": "Loading plan generator...",
