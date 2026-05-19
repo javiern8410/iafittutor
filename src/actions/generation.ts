@@ -78,8 +78,9 @@ export async function processPlanGeneration(planId: string, sessionId: string): 
       } else {
         console.warn("[Generation] Could not determine email, skipping email send.");
       }
-    } catch (emailError: any) {
-      console.error("[Generation] Email delivery failed (Non-blocking):", emailError.message || emailError);
+    } catch (emailError: unknown) {
+      const msg = emailError instanceof Error ? emailError.message : String(emailError);
+      console.error("[Generation] Email delivery failed (Non-blocking):", msg);
     }
 
     const { error: updateError } = await supabase

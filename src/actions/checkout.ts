@@ -22,14 +22,25 @@ export async function createCheckoutSession(
     throw new Error("Must be logged in to create a checkout session");
   }
 
-  // 2. Validate answers exist (prevents race condition with Zustand hydration)
+  // 2. Rate limiting: max 3 pending plans per user
+  const { count } = await supabase
+    .from("fitness_plans")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", user.id)
+    .in("status", ["pending", "generating"]);
+
+  if (count && count >= 3) {
+    throw new Error("Ya tienes demasiados planes pendientes. Completa o cancela los existentes antes de crear uno nuevo.");
+  }
+
+  // 3. Validate answers exist (prevents race condition with Zustand hydration)
   const missingFields = MIN_REQUIRED_ANSWERS.filter((f) => !answers[f]);
   if (missingFields.length > 0) {
     console.error("[Checkout] Missing required answers:", missingFields);
     throw new Error("No se encontraron tus respuestas del cuestionario. Por favor, vuelve a realizar el diagnóstico.");
   }
 
-  // 3. Save Plan to DB as 'pending' (including locale for generation)
+  // 4. Save Plan to DB as 'pending' (including locale for generation)
   const { data: plan, error: dbError } = await supabase
     .from("fitness_plans")
     .insert({
@@ -46,7 +57,7 @@ export async function createCheckoutSession(
     throw new Error("Error al guardar el borrador del plan.");
   }
 
-  // 3. Create Stripe Checkout Session
+  // 5. Create Stripe Checkout Session
   const headersList = await headers();
   const domain = process.env.NEXT_PUBLIC_SITE_URL || headersList.get("origin") || "http://localhost:3000";
 
@@ -69,7 +80,7 @@ export async function createCheckoutSession(
     cancel_url: `${domain}/${locale}/checkout`,
   });
 
-  // 4. Update the plan with the session ID for extra safety
+  // 6. Update the plan with the session ID for extra safety
   await supabase
     .from("fitness_plans")
     .update({ stripe_session_id: session.id })

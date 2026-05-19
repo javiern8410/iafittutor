@@ -68,7 +68,7 @@ export default async function RootLayout(props: Readonly<{
           <CookieConsent />
           <Toaster />
           <Analytics />
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID || ""} />
+          {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
         </NextIntlClientProvider>
       </body>
     </html>

@@ -39,11 +39,13 @@ function GeneratingPlanContent({ t }: { t: ReturnType<typeof useTranslations<"Ge
     setProgress(100);
     setStatus("completed");
     if (url) setPdfUrl(url);
-    sendGAEvent("event", "purchase", {
-      transaction_id: sessionId!,
-      value: 3.99,
-      currency: "EUR",
-    });
+    if (sessionId) {
+      sendGAEvent("event", "purchase", {
+        transaction_id: sessionId,
+        value: 3.99,
+        currency: "EUR",
+      });
+    }
     toast.success(t("success_generated"));
   };
 

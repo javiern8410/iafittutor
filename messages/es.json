@@ -276,6 +276,7 @@
   },
   "Checkout": {
     "error_email_pass": "Por favor, ingresa correo y contraseña.",
+    "error_email_invalid": "Por favor, ingresa un correo electrónico válido.",
     "success_login": "Inicio de sesión exitoso.",
     "error_auth": "Error en la autenticación.",
     "error_google": "Error al conectar con Google.",

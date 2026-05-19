@@ -26,15 +26,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: `Webhook Error: ${errorMessage}` }, { status: 400 });
   }
 
+  const session = event.data.object as Stripe.Checkout.Session;
+
   if (event.type === "checkout.session.completed") {
-    const session = event.data.object as Stripe.Checkout.Session;
     const planId = session.metadata?.planId;
 
     if (planId) {
       console.log("✅ Checkout Session Completed. Starting background generation for Plan:", planId);
-
-      // We trigger the generation. processPlanGeneration checks if it's already done
-      // via the UI flow. This is a safety measure.
       try {
         await processPlanGeneration(planId, session.id);
         console.log("🚀 Background generation successful for Plan:", planId);
@@ -43,6 +41,21 @@ export async function POST(req: Request) {
       }
     } else {
       console.warn("⚠️ No planId found in session metadata.");
+    }
+  }
+
+  const rawType = event.type as string;
+  if (rawType === "checkout.session.expired" || rawType === "checkout.session.canceled") {
+    const planId = session.metadata?.planId;
+    if (planId) {
+      console.log(`🗑️ Session ${event.type === "checkout.session.expired" ? "expired" : "canceled"}. Cleaning up plan:`, planId);
+      const { createAdminClient } = await import("@/infrastructure/supabase/admin");
+      const supabase = createAdminClient();
+      await supabase
+        .from("fitness_plans")
+        .update({ status: "cancelled" })
+        .eq("id", planId)
+        .eq("status", "pending");
     }
   }
 

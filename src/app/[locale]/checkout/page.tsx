@@ -86,6 +86,12 @@ export default function CheckoutPage() {
       return;
     }
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      toast.error(t("error_email_invalid"));
+      return;
+    }
+
     setAuthLoading(true);
     try {
       if (isSignUp) {
