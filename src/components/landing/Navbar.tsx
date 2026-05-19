@@ -1,13 +1,16 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TrackedWizardLink } from "@/components/common/TrackedWizardLink";
+import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
+import { useTranslations } from "next-intl";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const t = useTranslations("Navbar");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,21 +35,27 @@ export function Navbar() {
           AIFit<span className="text-[#FFA32A]">Tutor</span>
         </span>
       </Link>
-      <nav className="ml-auto hidden md:flex items-center gap-10">
-        <Link className={`text-sm font-bold transition-all ${isScrolled ? 'text-slate-600 hover:text-[#FFA32A]' : 'text-white/90 hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]'}`} href="#problem">
-          El Problema
-        </Link>
-        <Link className={`text-sm font-bold transition-all ${isScrolled ? 'text-slate-600 hover:text-[#FFA32A]' : 'text-white/90 hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]'}`} href="#solution">
-          La Solución
-        </Link>
-        <Link className={`text-sm font-bold transition-all ${isScrolled ? 'text-slate-600 hover:text-[#FFA32A]' : 'text-white/90 hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]'}`} href="#pricing">
-          Precios
-        </Link>
-        <TrackedWizardLink location="navbar">
-          <Button className={`bg-[#FFA32A] hover:bg-[#F29415] text-white font-bold rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-xl ${isScrolled ? 'h-11 px-6' : 'h-14 px-8 text-lg'}`}>
-            Evaluarme Ahora
-          </Button>
-        </TrackedWizardLink>
+      <nav className="ml-auto flex items-center gap-6 md:gap-10">
+        <div className="hidden md:flex items-center gap-10">
+          <Link className={`text-sm font-bold transition-all ${isScrolled ? 'text-slate-600 hover:text-[#FFA32A]' : 'text-white/90 hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]'}`} href="#problem">
+            {t("problem")}
+          </Link>
+          <Link className={`text-sm font-bold transition-all ${isScrolled ? 'text-slate-600 hover:text-[#FFA32A]' : 'text-white/90 hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]'}`} href="#solution">
+            {t("solution")}
+          </Link>
+          <Link className={`text-sm font-bold transition-all ${isScrolled ? 'text-slate-600 hover:text-[#FFA32A]' : 'text-white/90 hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]'}`} href="#pricing">
+            {t("pricing")}
+          </Link>
+        </div>
+        
+        <div className="flex items-center gap-4">
+          <LanguageSwitcher isScrolled={isScrolled} />
+          <TrackedWizardLink location="navbar">
+            <Button className={`hidden sm:flex bg-[#FFA32A] hover:bg-[#F29415] text-white font-bold rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-xl ${isScrolled ? 'h-11 px-6' : 'h-14 px-8 text-lg'}`}>
+              {t("cta")}
+            </Button>
+          </TrackedWizardLink>
+        </div>
       </nav>
     </header>
   );

@@ -40,6 +40,80 @@ const C = {
   textSub: "#64748b",
 };
 
+// ─────────────────────────────────────────────────────────────
+// LOCALISED LABELS
+// ─────────────────────────────────────────────────────────────
+const PDF_LABELS = {
+  es: {
+    poweredBy: "POWERED BY AI",
+    eyebrow: "⚡ PLAN PERSONALIZADO EXCLUSIVO",
+    coverTitle1: "TU PLAN",
+    coverTitleAccent: "MAESTRO",
+    coverTitle2: "DE 30 DÍAS",
+    coverSubtitle: "Entrenamiento · Nutrición · Recuperación",
+    validUntil: "VÁLIDO HASTA:",
+    aiCertified: "IA CERTIFICADA",
+    pageHeaderSection: "CONTENIDO DEL PLAN",
+    indexEyebrow: "LO QUE ENCONTRARÁS",
+    indexHeading: "Tu Hoja de Ruta\nCompleta",
+    indexSubtitles: [
+      "Análisis biométrico completo",
+      "Rutina semanal progresiva",
+      "Macros y ejemplos de comidas",
+      "Sueño, estrés y movilidad",
+    ],
+    stats: [
+      { value: "30", label: "DÍAS DE PLAN" },
+      { value: "4", label: "ÁREAS CLAVE" },
+      { value: "100%", label: "PERSONALIZADO" },
+      { value: "IA", label: "CERTIFICADO" },
+    ],
+    disclaimer: "Este plan ha sido creado específicamente para ti por la inteligencia artificial de AIFitTutor, entrenada con metodologías de entrenadores de élite, fisioterapeutas y nutricionistas deportivos. Consulta a tu médico antes de comenzar cualquier programa de ejercicio intenso.",
+    sectionLabels: ["ANÁLISIS", "ENTRENAMIENTO", "NUTRICIÓN", "RECUPERACIÓN"],
+    workoutTitle: "📅 Planificación Semanal",
+    workoutDetails: "📋 Detalles y Progresión",
+    footerLeft: "AIFitTutor · Plan Personal · Confidencial",
+    backTitle: "Tu entrenador personal\nimpulsado por Inteligencia Artificial",
+    copyright: "© 2026 AIFitTutor · Todos los derechos reservados · Documento confidencial y personal",
+    dateLocale: "es-ES",
+  },
+  en: {
+    poweredBy: "POWERED BY AI",
+    eyebrow: "⚡ YOUR EXCLUSIVE PERSONALISED PLAN",
+    coverTitle1: "YOUR MASTER",
+    coverTitleAccent: "PLAN",
+    coverTitle2: "30 DAYS",
+    coverSubtitle: "Training · Nutrition · Recovery",
+    validUntil: "VALID UNTIL:",
+    aiCertified: "AI CERTIFIED",
+    pageHeaderSection: "PLAN CONTENTS",
+    indexEyebrow: "WHAT YOU WILL FIND",
+    indexHeading: "Your Complete\nRoadmap",
+    indexSubtitles: [
+      "Full biometric analysis",
+      "Progressive weekly routine",
+      "Macros & meal examples",
+      "Sleep, stress & mobility",
+    ],
+    stats: [
+      { value: "30", label: "DAY PLAN" },
+      { value: "4", label: "KEY AREAS" },
+      { value: "100%", label: "PERSONALISED" },
+      { value: "AI", label: "CERTIFIED" },
+    ],
+    disclaimer: "This plan was created specifically for you by AIFitTutor's artificial intelligence, trained on methodologies from elite coaches, physiotherapists, and sports nutritionists. Consult your doctor before starting any intense exercise program.",
+    sectionLabels: ["ANALYSIS", "TRAINING", "NUTRITION", "RECOVERY"],
+    workoutTitle: "📅 Weekly Schedule",
+    workoutDetails: "📋 Details & Progression",
+    footerLeft: "AIFitTutor · Personal Plan · Confidential",
+    backTitle: "Your personal trainer\npowered by Artificial Intelligence",
+    copyright: "© 2026 AIFitTutor · All rights reserved · Confidential and personal document",
+    dateLocale: "en-GB",
+  },
+};
+
+type PdfLabels = typeof PDF_LABELS.es;
+
 // Section theme definitions
 const SECTION_THEMES = [
   { color: C.blue, dark: C.blueDark, light: "#1e3a5f", label: "01" },
@@ -532,10 +606,10 @@ function renderBullets(lines: string[], color: string) {
 // ─────────────────────────────────────────────────────────────
 // COMPONENTS
 // ─────────────────────────────────────────────────────────────
-function PageFooter({ page, total }: { page: number; total: number }) {
+function PageFooter({ page, total, labels }: { page: number; total: number; labels: PdfLabels }) {
   return (
     <View style={styles.pageFooter}>
-      <Text style={styles.footerText}>AIFitTutor · Plan Personal · Confidencial</Text>
+      <Text style={styles.footerText}>{labels.footerLeft}</Text>
       <Text style={styles.footerPageNum}>{page} / {total}</Text>
     </View>
   );
@@ -550,14 +624,14 @@ function PageHeader({ sectionName }: { sectionName: string }) {
   );
 }
 
-function CoverPage() {
+function CoverPage({ labels }: { labels: PdfLabels }) {
   const today = new Date();
-  const dateStr = today.toLocaleDateString("es-ES", {
+  const dateStr = today.toLocaleDateString(labels.dateLocale, {
     day: "2-digit", month: "long", year: "numeric",
   });
   const expiry = new Date(today);
   expiry.setDate(expiry.getDate() + 30);
-  const expiryStr = expiry.toLocaleDateString("es-ES", {
+  const expiryStr = expiry.toLocaleDateString(labels.dateLocale, {
     day: "2-digit", month: "long", year: "numeric",
   });
 
@@ -594,7 +668,7 @@ function CoverPage() {
       <View style={styles.coverTopBand}>
         <View>
           <Text style={styles.coverLogo}>AIFITTUTOR</Text>
-          <Text style={styles.coverLogoSub}>POWERED BY AI</Text>
+          <Text style={styles.coverLogoSub}>{labels.poweredBy}</Text>
         </View>
         <Text style={styles.coverDate}>{dateStr}</Text>
       </View>
@@ -602,17 +676,17 @@ function CoverPage() {
       {/* Title block at the bottom */}
       <View style={{ flex: 1, justifyContent: "flex-end" }}>
         <View style={styles.coverTitleBlock}>
-          <Text style={styles.coverEyebrow}>⚡ PLAN PERSONALIZADO EXCLUSIVO</Text>
+          <Text style={styles.coverEyebrow}>{labels.eyebrow}</Text>
 
           <Text style={styles.coverTitle}>
-            TU PLAN{"\n"}
-            <Text style={styles.coverTitleAccent}>MAESTRO</Text>
-            {"\n"}DE 30 DÍAS
+            {labels.coverTitle1}{"\n"}
+            <Text style={styles.coverTitleAccent}>{labels.coverTitleAccent}</Text>
+            {"\n"}{labels.coverTitle2}
           </Text>
 
           <View style={styles.coverSubtitleBand}>
             <Text style={styles.coverSubtitle}>
-              Entrenamiento · Nutrición · Recuperación
+              {labels.coverSubtitle}
             </Text>
           </View>
 
@@ -620,10 +694,10 @@ function CoverPage() {
 
           <View style={styles.coverFooter}>
             <Text style={styles.coverFooterText}>
-              VÁLIDO HASTA: {expiryStr}
+              {labels.validUntil} {expiryStr}
             </Text>
             <View style={styles.coverBadge}>
-              <Text style={styles.coverBadgeText}>IA CERTIFICADA</Text>
+              <Text style={styles.coverBadgeText}>{labels.aiCertified}</Text>
             </View>
           </View>
         </View>
@@ -632,26 +706,19 @@ function CoverPage() {
   );
 }
 
-function IndexPage({ sections }: { sections: PlanSection[] }) {
-  const icons = ["📊", "💪", "🥗", "🧘"];
-  const subtitles = [
-    "Análisis biométrico completo",
-    "Rutina semanal progresiva",
-    "Macros y ejemplos de comidas",
-    "Sueño, estrés y movilidad",
-  ];
+function IndexPage({ sections, labels }: { sections: PlanSection[]; labels: PdfLabels }) {
 
   return (
     <Page size="A4" style={styles.contentPage}>
-      <PageHeader sectionName="Contenido del Plan" />
+      <PageHeader sectionName={labels.pageHeaderSection} />
 
       {/* Hero heading */}
       <View style={{ paddingHorizontal: 36, paddingTop: 28, paddingBottom: 8 }}>
         <Text style={{ fontSize: 8, color: C.green, letterSpacing: 3, fontWeight: "bold", marginBottom: 6 }}>
-          LO QUE ENCONTRARÁS
+          {labels.indexEyebrow}
         </Text>
         <Text style={{ fontSize: 26, fontWeight: "bold", color: C.white, lineHeight: 1.2 }}>
-          Tu Hoja de Ruta{"\n"}Completa
+          {labels.indexHeading}
         </Text>
         <View style={{ height: 3, width: 50, backgroundColor: C.green, marginTop: 10 }} />
       </View>
@@ -664,7 +731,7 @@ function IndexPage({ sections }: { sections: PlanSection[] }) {
             <View key={i} style={[styles.indexCard, { borderTopWidth: 3, borderTopColor: theme.color }]}>
               <Text style={[styles.indexCardNum, { color: theme.color }]}>{String(i + 1).padStart(2, "0")}</Text>
               <Text style={styles.indexCardTitle}>{sec.title}</Text>
-              <Text style={styles.indexCardSub}>{subtitles[i] ?? ""}</Text>
+              <Text style={styles.indexCardSub}>{labels.indexSubtitles[i] ?? ""}</Text>
             </View>
           );
         })}
@@ -672,12 +739,7 @@ function IndexPage({ sections }: { sections: PlanSection[] }) {
 
       {/* Stats row */}
       <View style={[styles.statsRow, { paddingHorizontal: 36, marginTop: 20 }]}>
-        {[
-          { value: "30", label: "DÍAS DE PLAN" },
-          { value: "4", label: "ÁREAS CLAVE" },
-          { value: "100%", label: "PERSONALIZADO" },
-          { value: "IA", label: "CERTIFICADO" },
-        ].map((s, i) => (
+        {labels.stats.map((s, i) => (
           <View key={i} style={styles.statCard}>
             <Text style={[styles.statValue, { color: i === 0 ? C.green : i === 2 ? C.orange : C.white }]}>
               {s.value}
@@ -691,15 +753,13 @@ function IndexPage({ sections }: { sections: PlanSection[] }) {
       <View style={{ paddingHorizontal: 36, marginTop: 16 }}>
         <View style={[styles.highlightBox, { borderLeftColor: C.green, backgroundColor: "rgba(52,211,153,0.07)" }]}>
           <Text style={{ fontSize: 9, color: C.muted, lineHeight: 1.6 }}>
-            Este plan ha sido creado específicamente para ti por la inteligencia artificial de AIFitTutor, entrenada con
-            metodologías de entrenadores de élite, fisioterapeutas y nutricionistas deportivos. Consulta a tu médico
-            antes de comenzar cualquier programa de ejercicio intenso.
+            {labels.disclaimer}
           </Text>
         </View>
       </View>
 
       <View style={{ flex: 1 }} />
-      <PageFooter page={2} total={6} />
+      <PageFooter page={2} total={6} labels={labels} />
     </Page>
   );
 }
@@ -709,11 +769,13 @@ function SectionPage({
   sectionIndex,
   pageNum,
   totalPages,
+  labels,
 }: {
   section: PlanSection;
   sectionIndex: number;
   pageNum: number;
   totalPages: number;
+  labels: PdfLabels;
 }) {
   const theme = SECTION_THEMES[sectionIndex] ?? SECTION_THEMES[0];
   const workout = sectionIndex === 1 ? detectWorkoutTable(section.lines) : null;
@@ -727,7 +789,7 @@ function SectionPage({
         <Text style={[styles.sectionNumber, { color: theme.color }]}>{theme.label}</Text>
         <View style={styles.sectionTitleGroup}>
           <Text style={[styles.sectionLabel, { color: theme.color }]}>
-            {["ANÁLISIS", "ENTRENAMIENTO", "NUTRICIÓN", "RECUPERACIÓN"][sectionIndex] ?? "SECCIÓN"}
+            {labels.sectionLabels[sectionIndex] ?? "SECTION"}
           </Text>
           <Text style={styles.sectionTitle}>{section.title}</Text>
           <View style={[styles.sectionAccentBar, { backgroundColor: theme.color }]} />
@@ -740,7 +802,7 @@ function SectionPage({
           <>
             {/* Workout table */}
             <Text style={[styles.subheading, { color: theme.color, marginBottom: 12 }]}>
-              📅 Planificación Semanal
+              {labels.workoutTitle}
             </Text>
             <View style={styles.table}>
               <View style={[styles.tableHeader, { backgroundColor: theme.dark }]}>
@@ -762,7 +824,7 @@ function SectionPage({
             </View>
             {/* Remaining content after table */}
             <Text style={[styles.subheading, { color: theme.color, marginTop: 8 }]}>
-              📋 Detalles y Progresión
+              {labels.workoutDetails}
             </Text>
             {renderBullets(section.lines, theme.color)}
           </>
@@ -771,12 +833,12 @@ function SectionPage({
         )}
       </View>
 
-      <PageFooter page={pageNum} total={totalPages} />
+      <PageFooter page={pageNum} total={totalPages} labels={labels} />
     </Page>
   );
 }
 
-function BackCoverPage() {
+function BackCoverPage({ labels }: { labels: PdfLabels }) {
   return (
     <Page size="A4" style={[styles.contentPage, { justifyContent: "center", alignItems: "center" }]}>
       <Image
@@ -793,14 +855,14 @@ function BackCoverPage() {
         </Text>
         <View style={{ height: 2, width: 80, backgroundColor: C.green, marginBottom: 20 }} />
         <Text style={{ fontSize: 14, color: C.offWhite, textAlign: "center", lineHeight: 1.6, marginBottom: 24 }}>
-          Tu entrenador personal{"\n"}impulsado por Inteligencia Artificial
+          {labels.backTitle}
         </Text>
         <View style={[styles.coverSubtitleBand, { alignSelf: "center" }]}>
           <Text style={styles.coverSubtitle}>🚀 aifittutor.com</Text>
         </View>
       </View>
       <Text style={[styles.footerText, { position: "absolute", bottom: 24 }]}>
-        © 2026 AIFitTutor · Todos los derechos reservados · Documento confidencial y personal
+        {labels.copyright}
       </Text>
     </Page>
   );
@@ -809,22 +871,23 @@ function BackCoverPage() {
 // ─────────────────────────────────────────────────────────────
 // MAIN DOCUMENT
 // ─────────────────────────────────────────────────────────────
-const FitnessPlanPDF = ({ planText }: { planText: string }) => {
+const FitnessPlanPDF = ({ planText, locale }: { planText: string; locale: string }) => {
   const sections = parsePlanText(planText);
-  const totalPages = sections.length + 3; // cover + index + sections + back
+  const totalPages = sections.length + 3;
+  const labels: PdfLabels = PDF_LABELS[locale === "en" ? "en" : "es"];
 
   return (
     <Document
-      title="Tu Plan Maestro AIFitTutor"
+      title={locale === "en" ? "Your Master Plan AIFitTutor" : "Tu Plan Maestro AIFitTutor"}
       author="AIFitTutor"
-      subject="Plan de Fitness Personalizado 30 Días"
-      keywords="fitness, entrenamiento, nutrición, plan personalizado"
+      subject={locale === "en" ? "Personalised 30-Day Fitness Plan" : "Plan de Fitness Personalizado 30 Días"}
+      keywords={locale === "en" ? "fitness, training, nutrition, personalised plan" : "fitness, entrenamiento, nutrición, plan personalizado"}
     >
       {/* 1. Cover */}
-      <CoverPage />
+      <CoverPage labels={labels} />
 
       {/* 2. Index */}
-      <IndexPage sections={sections} />
+      <IndexPage sections={sections} labels={labels} />
 
       {/* 3. Content sections */}
       {sections.map((sec, i) => (
@@ -834,11 +897,12 @@ const FitnessPlanPDF = ({ planText }: { planText: string }) => {
           sectionIndex={i}
           pageNum={i + 3}
           totalPages={totalPages}
+          labels={labels}
         />
       ))}
 
       {/* 4. Back cover */}
-      <BackCoverPage />
+      <BackCoverPage labels={labels} />
     </Document>
   );
 };
@@ -846,8 +910,8 @@ const FitnessPlanPDF = ({ planText }: { planText: string }) => {
 // ─────────────────────────────────────────────────────────────
 // EXPORT
 // ─────────────────────────────────────────────────────────────
-export async function generateAndUploadPDF(planText: string, userId: string) {
-  const stream = await renderToStream(<FitnessPlanPDF planText={planText} />);
+export async function generateAndUploadPDF(planText: string, userId: string, locale: string = "es") {
+  const stream = await renderToStream(<FitnessPlanPDF planText={planText} locale={locale} />);
 
   const chunks: Buffer[] = [];
   for await (const chunk of stream) {

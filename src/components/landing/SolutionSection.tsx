@@ -1,6 +1,8 @@
 import { Brain, Dumbbell, Activity } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 
-export function SolutionSection() {
+export async function SolutionSection() {
+  const t = await getTranslations("SolutionSection");
   return (
     <section id="solution" className="w-full py-32 sm:py-48 bg-[#5B55E2] relative overflow-hidden">
       {/* Ambient Glows */}
@@ -9,13 +11,13 @@ export function SolutionSection() {
 
       <div className="container px-4 md:px-6 mx-auto max-w-7xl text-center relative z-10">
         <div className="inline-flex items-center rounded-full bg-white/10 px-6 py-2 border border-white/20 text-white font-bold tracking-widest text-sm mb-6 backdrop-blur-md uppercase">
-          La Intervención IA
+          {t("badge")}
         </div>
         <h2 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight text-white mb-8 drop-shadow-lg">
-          Conexión directa entre la Inteligencia Artificial y tu <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFA32A] to-yellow-300">Biometría</span>.
+          {t("title_part1")} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFA32A] to-yellow-300">{t("title_highlight")}</span>.
         </h2>
         <p className="text-indigo-100 text-xl md:text-2xl mb-24 max-w-4xl mx-auto font-medium leading-relaxed drop-shadow-sm">
-          Analizamos 25 variables críticas de tu perfil para estructurar y recetar el plan de 30 días más agresivo y seguro.
+          {t("subtitle")}
         </p>
 
         <div className="grid md:grid-cols-3 gap-12 lg:gap-16 text-left">
@@ -28,8 +30,8 @@ export function SolutionSection() {
               <div className="w-20 h-20 bg-emerald-500/10 rounded-3xl flex items-center justify-center mb-8 border-2 border-emerald-500/20 shadow-inner">
                 <Brain className="h-10 w-10 text-emerald-500" />
               </div>
-              <h3 className="text-3xl font-black text-slate-800 mb-4 leading-tight">Hiper Personalización</h3>
-              <p className="text-slate-500 text-lg leading-relaxed font-medium flex-1">Procesamiento matemático de tu Tasa Metabólica, historial médico, restricciones articulares y niveles hormonales aproximados según edad.</p>
+              <h3 className="text-3xl font-black text-slate-800 mb-4 leading-tight">{t("card1_title")}</h3>
+              <p className="text-slate-500 text-lg leading-relaxed font-medium flex-1">{t("card1_desc")}</p>
             </div>
           </div>
 
@@ -42,8 +44,8 @@ export function SolutionSection() {
               <div className="w-20 h-20 bg-[#FFA32A]/10 rounded-3xl flex items-center justify-center mb-8 border-2 border-[#FFA32A]/20 shadow-inner">
                 <Dumbbell className="h-10 w-10 text-[#FFA32A]" />
               </div>
-              <h3 className="text-3xl font-black text-slate-800 mb-4 leading-tight">Ingeniería Corporal</h3>
-              <p className="text-slate-500 text-lg leading-relaxed font-medium flex-1">Volumen de entrenamiento recetado al fallo muscular mediante selección algorítmica de los mejores ejercicios para tu simetría.</p>
+              <h3 className="text-3xl font-black text-slate-800 mb-4 leading-tight">{t("card2_title")}</h3>
+              <p className="text-slate-500 text-lg leading-relaxed font-medium flex-1">{t("card2_desc")}</p>
             </div>
           </div>
 
@@ -56,8 +58,8 @@ export function SolutionSection() {
               <div className="w-20 h-20 bg-[#6D68F6]/10 rounded-3xl flex items-center justify-center mb-8 border-2 border-[#6D68F6]/20 shadow-inner">
                 <Activity className="h-10 w-10 text-[#6D68F6]" />
               </div>
-              <h3 className="text-3xl font-black text-slate-800 mb-4 leading-tight">Nutrición Dinámica</h3>
-              <p className="text-slate-500 text-lg leading-relaxed font-medium flex-1">Metabolización estructurada. Recibe conteos calóricos sin fricción y flexibilidad para seguir comiendo los alimentos que disfrutas.</p>
+              <h3 className="text-3xl font-black text-slate-800 mb-4 leading-tight">{t("card3_title")}</h3>
+              <p className="text-slate-500 text-lg leading-relaxed font-medium flex-1">{t("card3_desc")}</p>
             </div>
           </div>
         </div>

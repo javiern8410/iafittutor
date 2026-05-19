@@ -1,5 +1,7 @@
 import { MetadataRoute } from 'next'
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.aifittutor.com";
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
@@ -7,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: ['/', '/wizard', '/privacy', '/terms'],
       disallow: ['/checkout', '/generating-plan'],
     },
-    sitemap: 'https://www.aifittutor.com/sitemap.xml',
+    sitemap: `${SITE_URL}/sitemap.xml`,
   }
 }

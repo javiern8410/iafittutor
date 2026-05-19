@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
-import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export function CookieConsent() {
+  const t = useTranslations("CookieConsent");
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -27,9 +28,9 @@ export function CookieConsent() {
       <div className="bg-slate-900/90 backdrop-blur-xl border border-white/10 p-4 sm:p-5 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col sm:flex-row items-center gap-4 justify-between animate-in slide-in-from-bottom-5 duration-700">
         <div className="text-center sm:text-left">
           <p className="text-sm font-medium text-slate-200 leading-relaxed">
-            Utilizamos cookies para optimizar tu experiencia y analizar el tráfico de AIFitTutor. Al continuar navegando, aceptas nuestra{" "}
+            {t("description")}{" "}
             <Link href="/privacy" className="text-indigo-400 hover:text-indigo-300 underline underline-offset-4 font-bold decoration-indigo-400/30">
-              política de cookies y privacidad
+              {t("privacy_link")}
             </Link>.
           </p>
         </div>
@@ -40,15 +41,8 @@ export function CookieConsent() {
             size="sm"
             className="bg-[#6D68F6] hover:bg-indigo-500 text-white font-bold rounded-xl px-6 h-10 transition-all active:scale-95"
           >
-            Aceptar
+            {t("accept")}
           </Button>
-          {/* <button 
-            onClick={() => setIsVisible(false)}
-            className="p-2 text-slate-400 hover:text-white transition-colors"
-            title="Cerrar"
-          >
-            <X className="h-4 w-4" />
-          </button> */}
         </div>
       </div>
     </div>

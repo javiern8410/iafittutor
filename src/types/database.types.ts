@@ -13,6 +13,7 @@ export type Database = {
         Row: {
           created_at: string | null
           id: string
+          locale: string
           pdf_url: string | null
           plan_summary: Json | null
           status: string | null
@@ -23,6 +24,7 @@ export type Database = {
         Insert: {
           created_at?: string | null
           id?: string
+          locale?: string
           pdf_url?: string | null
           plan_summary?: Json | null
           status?: string | null
@@ -33,6 +35,7 @@ export type Database = {
         Update: {
           created_at?: string | null
           id?: string
+          locale?: string
           pdf_url?: string | null
           plan_summary?: Json | null
           status?: string | null

@@ -1,0 +1,426 @@
+{
+  "ProblemSection": {
+    "title_part1": "You are spending money on workout routines that",
+    "title_highlight": "were made for someone else.",
+    "subtitle": "92% of people who start a generic plan quit in the first week. The reason? Their lifestyle and current level were never taken into account.",
+    "item1_title": "Useless Generic Plans",
+    "item1_desc": "Overworked personal trainers assign you copy-pasted Excel PDFs that don't respond to your goals.",
+    "item2_title": "Unnecessary Injuries",
+    "item2_desc": "You experience physical pain because the prescribed exercises don't respect your limitations or bone morphology.",
+    "highlight_title": "Engineering in your favor.",
+    "highlight_desc": "We replace guesswork with biometric mathematics."
+  },
+  "SolutionSection": {
+    "badge": "The AI Intervention",
+    "title_part1": "Direct connection between Artificial Intelligence and your",
+    "title_highlight": "Biometrics",
+    "subtitle": "We analyze 25 critical variables of your profile to structure and prescribe the most aggressive and safe 30-day plan.",
+    "card1_title": "Hyper Personalization",
+    "card1_desc": "Mathematical processing of your Metabolic Rate, medical history, joint restrictions, and approximate hormonal levels based on age.",
+    "card2_title": "Body Engineering",
+    "card2_desc": "Training volume prescribed to muscular failure via algorithmic selection of the best exercises for your symmetry.",
+    "card3_title": "Dynamic Nutrition",
+    "card3_desc": "Structured metabolism. Receive frictionless caloric counts and the flexibility to keep eating the foods you enjoy."
+  },
+  "HowItWorksSection": {
+    "title": "Transform your body in 3 steps.",
+    "step1_title": "The Analysis",
+    "step1_desc": "Dive into our online architectural wizard. Less than 3 minutes to model your physique.",
+    "step2_title": "The AI Calculation",
+    "step2_desc": "The neural network processes and drafts your exact training volume based on your biological profile.",
+    "step3_title": "The Execution",
+    "step3_desc": "Immediately receive and download the Interactive PDF ready for you to use at the gym today.",
+    "cta": "Start my Transformation"
+  },
+  "PricingSection": {
+    "badge": "FLASH OFFER ⚡",
+    "title_part1": "Total Access to the Master",
+    "title_highlight": "Plan.",
+    "feature1": "Absolute roadmap for hypertrophy or fat loss",
+    "feature2": "Precise macronutrient distribution",
+    "feature3": "Interactive Premium PDF format",
+    "real_value": "Real Value",
+    "price_strike": "€49.99",
+    "price_actual": "€3.99",
+    "price_subtitle": "Lifetime one-time charge.",
+    "cta": "I Want It Now",
+    "secure": "SSL encrypted payment by Stripe.",
+    "privacy": "Your biometric data is protected under high-security encryption and is not shared with third parties."
+  },
+  "Footer": {
+    "copyright": "© 2026 Applied Fitness Intelligence. All rights reserved."
+  },
+  "HeroSection": {
+    "badge": "Your smart virtual coach",
+    "title_part1": "Design your",
+    "title_part2": "ideal body in",
+    "title_highlight": "30 days",
+    "subtitle": "A strategic body recomposition plan down to the millimeter. One hundred percent based on science and instantly executed by Artificial Intelligence.",
+    "cta": "Free Diagnosis",
+    "proof": "Over +5,000 successful transformations"
+  },
+  "Navbar": {
+    "problem": "The Problem",
+    "solution": "The Solution",
+    "pricing": "Pricing",
+    "cta": "Evaluate Me Now"
+  },
+  "Wizard": {
+    "genero": {
+      "title": "What is your biological sex?",
+      "description": "We use this for accurate Basal Metabolic Rate (BMR) calculations.",
+      "options": {
+        "masculino": "Male",
+        "femenino": "Female"
+      }
+    },
+    "edad": {
+      "title": "How old are you?",
+      "placeholder": "e.g. 28"
+    },
+    "altura": {
+      "title": "What is your height in centimeters?",
+      "placeholder": "e.g. 175"
+    },
+    "peso_actual": {
+      "title": "What is your current weight in kg?",
+      "placeholder": "e.g. 75"
+    },
+    "peso_objetivo": {
+      "title": "What is your target weight in kg?",
+      "placeholder": "e.g. 70"
+    },
+    "info_bmi": {
+      "title": "Initial Analysis",
+      "description": "Calculating your Body Mass Index (BMI) and ideal basal metabolism based on your data..."
+    },
+    "tipo_cuerpo": {
+      "title": "How would you describe your current body type?",
+      "options": {
+        "ectomorfo": "Ectomorph (Thin, difficulty gaining muscle/fat)",
+        "mesomorfo": "Mesomorph (Athletic, gains muscle/fat moderately)",
+        "endomorfo": "Endomorph (Broad build, gains weight easily)"
+      }
+    },
+    "objetivo_principal": {
+      "title": "What is your main goal?",
+      "options": {
+        "perdida_grasa": "Extreme fat loss",
+        "aumento_muscular": "Muscle mass gain",
+        "recomposicion": "Recomposition (Lose fat and gain muscle)",
+        "rendimiento": "Physical performance and endurance"
+      }
+    },
+    "nivel_experiencia": {
+      "title": "What is your training experience level?",
+      "options": {
+        "principiante": "Absolute beginner (0-6 months)",
+        "intermedio": "Intermediate (6 months - 2 years)",
+        "avanzado": "Advanced (2+ years of consistent training)"
+      }
+    },
+    "dias_entrenamiento": {
+      "title": "How many days a week can you realistically train?",
+      "options": {
+        "4": "4 days",
+        "5": "5 days",
+        "2_3": "2-3 days",
+        "6_7": "6-7 days"
+      }
+    },
+    "tiempo_sesion": {
+      "title": "How much time can you spend on each training session?",
+      "options": {
+        "30_45": "30-45 quick minutes",
+        "45_60": "45-60 standard minutes",
+        "60_90": "60-90 dedicated minutes"
+      }
+    },
+    "lugar_entrenamiento": {
+      "title": "Where do you mainly plan to train?",
+      "options": {
+        "gimnasio": "Fully equipped gym",
+        "casa_equipo": "Home (with some dumbbells/bands)",
+        "casa_sin_equipo": "Home (bodyweight only)",
+        "parque": "Park / Outdoor calisthenics"
+      }
+    },
+    "lesiones": {
+      "title": "Do you have any major injuries or physical limitations?",
+      "placeholder": "e.g. Meniscus surgery in 2021, mild herniated disc, or 'None'."
+    },
+    "enfermedades": {
+      "title": "Do you suffer from any chronic diseases or medical conditions?",
+      "placeholder": "e.g. Asthma, Hypertension, Diabetes, or 'None'."
+    },
+    "condicion_cardio": {
+      "title": "How would you describe your current cardiovascular condition?",
+      "options": {
+        "baja": "Low (I get tired quickly climbing stairs)",
+        "media": "Medium (I can jog lightly for 15 min without trouble)",
+        "alta": "High (I do intense cardio/run regularly)"
+      }
+    },
+    "info_fitness": {
+      "title": "Athletic Profile",
+      "description": "We have analyzed your experience and condition to adapt the volume and intensity of your plan. You are one step away from starting."
+    },
+    "horas_sueno": {
+      "title": "How many hours do you sleep on average each night?",
+      "options": {
+        "menos_6": "Less than 6 hours",
+        "6_7": "6 to 7 hours",
+        "7_8": "7 to 8 hours",
+        "mas_8": "More than 8 hours"
+      }
+    },
+    "nivel_estres": {
+      "title": "What is your daily stress level?",
+      "description": "Stress and cortisol affect fat loss and recovery.",
+      "options": {
+        "bajo": "Low (Calm)",
+        "medio": "Medium (Normal daily/work stress)",
+        "alto": "High (Anxiety, constant pressure)"
+      }
+    },
+    "tipo_dieta": {
+      "title": "Do you follow any particular diet or eating pattern?",
+      "options": {
+        "ninguna": "None in particular (Flexible omnivore)",
+        "vegetariana": "Vegetarian",
+        "vegana": "Vegan",
+        "keto": "Keto / Ketogenic",
+        "ayuno": "Intermittent Fasting"
+      }
+    },
+    "alimentos_preferidos": {
+      "title": "Mention 3 foods or meals you love and don't want to give up.",
+      "placeholder": "Our AI will try to include them in your caloric balance. e.g. Pizza, dark chocolate, burgers."
+    },
+    "alergias": {
+      "title": "Do you have allergies or food intolerances?",
+      "placeholder": "e.g. Lactose intolerance, childhood celiac disease, peanut allergy, or 'None'."
+    },
+    "consumo_agua": {
+      "title": "How much water do you drink per day on average?",
+      "options": {
+        "menos_1": "Less than 1 Liter",
+        "1_2": "1 to 2 Liters",
+        "2_3": "2 to 3 Liters",
+        "mas_3": "More than 3 Liters"
+      }
+    },
+    "info_water": {
+      "title": "The Power of Hydration",
+      "description": "Consistent hydration is essential for an efficient metabolism and real vitality."
+    },
+    "actividad_diaria": {
+      "title": "How is your daily physical or work activity (outside of exercise)?",
+      "options": {
+        "sedentaria": "Sedentary (Office job, sitting most of the day)",
+        "ligera": "Minimally active (Walking occasionally, teacher, sales)",
+        "activa": "Very active (Physical work, construction, waiter, carrying loads)"
+      }
+    },
+    "consumo_alcohol": {
+      "title": "How often do you consume alcohol (beers, wine, spirits)?",
+      "options": {
+        "nunca": "Never",
+        "ocasional": "Occasional (1-2 times a month)",
+        "moderado": "Moderate (Every weekend)",
+        "frecuente": "Frequent (Several days a week)"
+      }
+    },
+    "area_priorizar": {
+      "title": "What part of your body would you like to prioritize improving?",
+      "options": {
+        "superior": "Upper body (Chest, Back, Arms, Shoulders)",
+        "inferior": "Lower body (Legs, Glutes, Calves)",
+        "core": "Core and firm abdomen",
+        "general": "General tone and proportion (Full body)"
+      }
+    },
+    "flexibilidad": {
+      "title": "How would you rate your general flexibility and mobility?",
+      "options": {
+        "mala": "Very bad (Stiff, can barely touch my knees)",
+        "regular": "Regular (Can do normal limited movements)",
+        "buena": "Good (Athlete, I do yoga/stretches)"
+      }
+    },
+    "motivacion": {
+      "title": "Finally, what is your REAL and DEEP motivation to start this today?",
+      "placeholder": "e.g. I want to look in the mirror and feel proud, my health is declining, I'm getting married in 6 months..."
+    }
+  },
+  "WizardUI": {
+    "infoTitle": "Program Information",
+    "questionPrefix": "Question",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish",
+    "bmi": "BMI",
+    "status": {
+      "underweight": "Underweight",
+      "normal": "Normal weight",
+      "overweight": "Overweight",
+      "obesity": "Obesity"
+    },
+    "bmiDescriptionBase": "Based on your data, this is your baseline metric. We will use it to help you reach your goal of",
+    "close": "Exit questionnaire",
+    "selectOption": "Select an option",
+    "home": "Home",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "rights": "All rights reserved."
+  },
+  "Checkout": {
+    "error_email_pass": "Please enter an email and password.",
+    "error_email_invalid": "Please enter a valid email address.",
+    "success_login": "Login successful.",
+    "error_auth": "Authentication error.",
+    "error_google": "Error connecting with Google.",
+    "error_login_first": "You must log in first.",
+    "error_payment": "Error processing payment. Check Stripe configuration.",
+    "error_answers_missing": "Your answers are not available. Redirecting to the questionnaire...",
+    "title_ready": "Your Plan is ",
+    "title_ready_highlight": "Ready.",
+    "subtitle": "Our artificial intelligence has processed your answers to calculate exactly what your body needs today.",
+    "benefit1": "Progressive 30-day routine",
+    "benefit2": "Exact nutritional guidelines",
+    "benefit3": "Adapted to your injuries and history",
+    "benefit4": "Immediate download link",
+    "total_price": "Total Price",
+    "currency": "EUR",
+    "secure_payment": "SECURE PAYMENT",
+    "no_hidden_subs": "No hidden subscriptions.",
+    "check_email_title": "Check your email!",
+    "check_email_desc1": "We sent a link to",
+    "check_email_desc2": "Click the link in the email to confirm your account. You will automatically return here to continue with your plan.",
+    "change_email": "Change email",
+    "secure_access": "Secure Access",
+    "save_answers_desc": "Save your answers and link your plan to your email.",
+    "continue_google": "Continue with Google",
+    "or_direct_email": "Or with direct email",
+    "email_label": "Email",
+    "password_label": "Password",
+    "login_btn": "Log In",
+    "register_btn": "Sign Up",
+    "session_active": "Session Active!",
+    "auth_as": "You are authenticated as",
+    "processing_session": "Processing Session...",
+    "pay_and_generate": "Pay and Generate Plan",
+    "digital_generation": "Digital Generation with Satisfaction Guarantee",
+    "email_placeholder": "youremail@example.com",
+    "footer_copyright": "© 2026 AIFitTutor Master Plan"
+  },
+  "GeneratingPlan": {
+    "loading_text": "Loading plan generator...",
+    "error_unauthorized": "Unauthorized access or invalid parameters.",
+    "success_generated": "Plan generated and sent via email!",
+    "error_generating": "There was an error generating your plan. Our team has been notified.",
+    "title_creating": "We are creating your ",
+    "title_creating_highlight": "Master Plan.",
+    "subtitle": "Our AI is calculating every gram and every rep for your profile.",
+    "calculated": "CALCULATED",
+    "thanks_title": "Thank you for your trust!",
+    "thanks_desc": "Your personalized 30-day plan is ready and has been sent to your email address.",
+    "download_pdf": "Download PDF",
+    "go_home": "Go to Home",
+    "check_inbox": "Check your inbox",
+    "download_note": "Note: The download link will be valid for the next 24 hours.",
+    "error_title": "Something didn't go as expected.",
+    "error_desc": "Don't worry, the payment has been processed successfully. We are trying to generate the plan manually and will send it to your email in a few minutes."
+  },
+  "Privacy": {
+    "back_home": "Back to Home",
+    "title": "Privacy ",
+    "title_highlight": "Policy.",
+    "last_updated": "Last updated: March 26, 2026",
+    "section1_title": "1. Commitment to Transparency",
+    "section1_desc": "At AIFitTutor, we deeply value your trust. This Privacy Policy describes how we collect, use, and protect your personal and biometric information when you use our Artificial Intelligence fitness plan generation platform.",
+    "section2_title": "2. Data We Collect",
+    "section2_desc": "We collect information solely necessary for customizing your plan:",
+    "section2_item1_strong": "Biometric Data:",
+    "section2_item1_desc": " Age, biological sex, weight, height, and body type description.",
+    "section2_item2_strong": "Health Data:",
+    "section2_item2_desc": " Injury history, medical conditions, and stress levels (provided voluntarily under your explicit consent).",
+    "section2_item3_strong": "Lifestyle Habits:",
+    "section2_item3_desc": " Sleep hours, daily activity level, alcohol consumption, and food preferences.",
+    "section2_item4_strong": "Identification:",
+    "section2_item4_desc": " Email address for plan delivery and account management.",
+    "section3_title": "3. How We Use Your Data",
+    "section3_desc": "Your data is processed for the following purposes:",
+    "section3_item1": "Generate a hyper-personalized training and nutrition plan using AI algorithms.",
+    "section3_item2": "Process secure payment transactions through Stripe.",
+    "section3_item3": "Send the \"Master Plan\" in PDF format to your inbox.",
+    "section3_item4": "Continuously improve the accuracy of our general recommendations.",
+    "section4_title": "4. Medical Disclaimer",
+    "section4_important": "IMPORTANT: AIFitTutor IS NOT A DOCTOR.",
+    "section4_desc": "The information provided in the generated plan is strictly informational and educational. It does not constitute medical advice, diagnosis, or treatment. You should consult a qualified health professional before starting any intense exercise program or drastically changing your diet, especially if you have pre-existing medical conditions.",
+    "section5_title": "5. Security and Third Parties",
+    "section5_desc": "We do not sell your data to third parties. We collaborate with leading providers that meet high security standards:",
+    "section5_item1_strong": "Stripe:",
+    "section5_item1_desc": " Manages payments encrypted (we do not store your cards).",
+    "section5_item2_strong": "Supabase:",
+    "section5_item2_desc": " Securely stores your profile and plans.",
+    "section5_item3_strong": "AI Processors:",
+    "section5_item3_desc": " Analyze your answers anonymously to structure the plan.",
+    "section6_title": "6. Your Rights (GDPR)",
+    "section6_desc": "As a user, you have the right to access your data, rectify it, request its deletion (\"right to be forgotten\"), limit its processing, or request data portability. You can exercise these rights by contacting us directly.",
+    "footer_doc": "Terms and Conditions",
+    "footer_copy": "© 2026 AIFitTutor. All rights reserved.",
+    "footer_contact": "Contact: info@aifittutor.com"
+  },
+  "Terms": {
+    "back_home": "Back to Home",
+    "title": "Terms and ",
+    "title_highlight": "Conditions.",
+    "last_updated": "Last updated: March 26, 2026",
+    "section1_title": "1. Acceptance of Terms",
+    "section1_desc": "By accessing and using AIFitTutor, you agree to be legally bound by these Terms and Conditions. If you do not agree with any part, you should not use our fitness plan generation services.",
+    "section2_title": "2. Nature of Service and AI",
+    "section2_desc": "AIFitTutor uses Artificial Intelligence models to generate training and nutrition recommendations based on the data you provide.",
+    "section2_important": "Disclaimer:",
+    "section2_disclaimer": "The AI may make mistakes or provide inaccurate information. Recommendations are not a substitute for the judgment of a certified trainer or medical professional. The use of the plans is at your own risk and responsibility.",
+    "section3_title": "3. Payments and Refund Policy",
+    "section3_desc": "The payment for the \"Master Plan\" is €3.99 (or current localized price) for each generated plan.",
+    "section3_item1_strong": "immediate and irrevocable digital consumption product",
+    "section3_item1_desc": "Because the service consists of an immediate and irrevocable digital consumption product, no refunds will be made once the AI has begun the plan generation process.",
+    "section3_item2": "If you experience a technical error preventing the PDF download post-payment, please contact us so we can manually send it to you.",
+    "section4_title": "4. Intellectual Property",
+    "section4_desc": "Site design, branding, and generated plan format are exclusive property of AIFitTutor. The user is granted a limited license for personal, non-commercial use of their own generated plans.",
+    "section5_title": "5. Limitation of Liability",
+    "section5_desc": "AIFitTutor is not responsible for injuries, physical damages, or lack of results derived from following the plans. Every body is unique and results depend on external factors like technique, consistency, and genetic conditions.",
+    "section6_title": "6. Modifications",
+    "section6_desc": "We reserve the right to modify these terms at any time. Continued use of the site following such changes constitutes your acceptance of the new terms.",
+    "footer_doc": "Privacy Policy",
+    "footer_copy": "© 2026 AIFitTutor. All rights reserved.",
+    "footer_contact": "Support: master@aifittutor.com"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "We could not find the page you are looking for. The link may be broken or the page may have been moved.",
+    "back_home": "Back to Home"
+  },
+  "ErrorPage": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Our team has been notified.",
+    "reset": "Try again",
+    "back_home": "Back to Home"
+  },
+  "CookieConsent": {
+    "description": "We use cookies to optimize your experience and analyze AIFitTutor traffic. By continuing to browse, you agree to our",
+    "privacy_link": "cookie and privacy policy",
+    "accept": "Accept"
+  },
+  "Metadata": {
+    "title": "AiFitTutor: Your Custom Training Plan with Artificial Intelligence",
+    "description": "Transform your fitness with AiFitTutor. Our custom training plan, based on biometrics and AI, guarantees optimal results.",
+    "og_title": "AIFitTutor | Transform Your Body in 30 Days",
+    "og_description": "Our AI analyzes 25 biometric data points to design the perfect routine and diet for you.",
+    "twitter_title": "AIFitTutor | Transform Your Body",
+    "twitter_description": "Specialized AI training plan generator.",
+    "og_alt": "AIFitTutor - Your AI Transformation Plan"
+  }
+}
