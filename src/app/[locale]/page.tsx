@@ -1,10 +1,14 @@
-import { Navbar } from "@/components/landing/Navbar";
+import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { ProblemSection } from "@/components/landing/ProblemSection";
 import { SolutionSection } from "@/components/landing/SolutionSection";
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
 import { PricingSection } from "@/components/landing/PricingSection";
 import { Footer } from "@/components/landing/Footer";
+
+const Navbar = dynamic(() => import("@/components/landing/Navbar").then((m) => m.Navbar), {
+  ssr: true,
+});
 
 export default function LandingPage() {
   return (
