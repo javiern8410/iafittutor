@@ -7,8 +7,23 @@ import { createClient } from "@/infrastructure/supabase/server";
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
   apiVersion: "2026-02-25.clover",
 });
-
+const PLAN_GENERATIONS_LIMIT_PER_USER = 10;
 const MIN_REQUIRED_ANSWERS = ["genero", "edad", "altura", "peso_actual", "objetivo_principal"];
+
+const ERROR_MESSAGES: Record<string, Record<string, string>> = {
+  en: {
+    not_logged_in: "Must be logged in to create a checkout session.",
+    too_many_pending: "You already have too many pending plans. Complete or cancel existing ones before creating a new one.",
+    missing_answers: "Your answers were not found. Please complete the questionnaire again.",
+    db_save: "Error saving the plan draft.",
+  },
+  es: {
+    not_logged_in: "Debes iniciar sesión para crear un plan.",
+    too_many_pending: "Ya tienes demasiados planes pendientes. Completa o cancela los existentes antes de crear uno nuevo.",
+    missing_answers: "No se encontraron tus respuestas del cuestionario. Por favor, vuelve a realizar el diagnóstico.",
+    db_save: "Error al guardar el borrador del plan.",
+  },
+};
 
 export async function createCheckoutSession(
   answers: Record<string, string>,
@@ -19,25 +34,25 @@ export async function createCheckoutSession(
   const { data: { user } } = await supabase.auth.getUser();
 
   if (!user) {
-    throw new Error("Must be logged in to create a checkout session");
+    throw new Error(ERROR_MESSAGES[locale]?.not_logged_in ?? ERROR_MESSAGES.en.not_logged_in);
   }
 
-  // 2. Rate limiting: max 3 pending plans per user
+  // 2. Rate limiting: max PLAN_GENERATIONS_LIMIT_PER_USER pending plans per user
   const { count } = await supabase
     .from("fitness_plans")
     .select("id", { count: "exact", head: true })
     .eq("user_id", user.id)
     .in("status", ["pending", "generating"]);
 
-  if (count && count >= 3) {
-    throw new Error("Ya tienes demasiados planes pendientes. Completa o cancela los existentes antes de crear uno nuevo.");
+  if (count && count >= PLAN_GENERATIONS_LIMIT_PER_USER) {
+    throw new Error(ERROR_MESSAGES[locale]?.too_many_pending ?? ERROR_MESSAGES.en.too_many_pending);
   }
 
   // 3. Validate answers exist (prevents race condition with Zustand hydration)
   const missingFields = MIN_REQUIRED_ANSWERS.filter((f) => !answers[f]);
   if (missingFields.length > 0) {
     console.error("[Checkout] Missing required answers:", missingFields);
-    throw new Error("No se encontraron tus respuestas del cuestionario. Por favor, vuelve a realizar el diagnóstico.");
+    throw new Error(ERROR_MESSAGES[locale]?.missing_answers ?? ERROR_MESSAGES.en.missing_answers);
   }
 
   // 4. Save Plan to DB as 'pending' (including locale for generation)
@@ -54,7 +69,7 @@ export async function createCheckoutSession(
 
   if (dbError) {
     console.error("DB Save Error:", dbError);
-    throw new Error("Error al guardar el borrador del plan.");
+    throw new Error(ERROR_MESSAGES[locale]?.db_save ?? ERROR_MESSAGES.en.db_save);
   }
 
   // 5. Create Stripe Checkout Session

@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Link } from "@/i18n/routing";
 import { CheckCircle2, Lock, ShieldCheck, Dumbbell, Activity, ChevronRight, Zap, ArrowLeft } from "lucide-react";
 import { createClient } from "@/infrastructure/supabase/client";
 import { createCheckoutSession } from "@/actions/checkout";
@@ -179,12 +180,12 @@ export default function CheckoutPage() {
         {/* Left Side: Summary & Trust */}
         <div className="bg-slate-900/50 backdrop-blur-2xl border border-white/5 p-8 sm:p-12 rounded-[2.5rem] flex flex-col justify-between shadow-2xl">
           <div>
-            <div className="flex items-center gap-3 mb-10">
-              <div className="bg-[#FFA32A]/20 p-2 rounded-xl">
+            <Link href="/" className="flex items-center gap-3 mb-10 group">
+              <div className="bg-[#FFA32A]/20 p-2 rounded-xl group-hover:bg-[#FFA32A]/30 transition-colors">
                 <Zap className="h-6 w-6 text-[#FFA32A]" />
               </div>
               <span className="font-extrabold text-2xl tracking-tighter text-white">AIFit<span className="text-[#FFA32A]">Tutor</span></span>
-            </div>
+            </Link>
 
             <h2 className="text-4xl sm:text-5xl font-black text-white mb-6 leading-[1.1] tracking-tight">
               {t("title_ready")} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6D68F6] to-indigo-400">{t("title_ready_highlight")}</span>
