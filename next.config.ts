@@ -5,8 +5,11 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
-  /* config options here */
   reactCompiler: true,
+  experimental: {
+    optimizePackageImports: ["lucide-react", "framer-motion", "@radix-ui/react-dialog"],
+    inlineCss: true,
+  },
 };
 
 export default withSentryConfig(withNextIntl(nextConfig), {
