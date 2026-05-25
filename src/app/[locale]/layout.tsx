@@ -2,17 +2,19 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "../globals.css";
 import { Toaster } from "@/components/ui/sonner";
-import { Analytics } from "@vercel/analytics/next"
-import { GoogleAnalytics } from "@next/third-parties/google"
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { Analytics } from "@vercel/analytics/next";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const inter = Inter({ subsets: ["latin"] });
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.aifittutor.com";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.aifittutor.com";
 
-export async function generateMetadata(
-  props: { params: Promise<{ locale: string }> }
-): Promise<Metadata> {
+export async function generateMetadata(props: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
   const { locale } = await props.params;
   const t = await getTranslations({ locale, namespace: "Metadata" });
 
@@ -20,7 +22,14 @@ export async function generateMetadata(
     metadataBase: new URL(SITE_URL),
     title: t("title"),
     description: t("description"),
-    keywords: ["fitness", "training", "artificial intelligence", "diet plan", "weight loss", "gain muscle"],
+    keywords: [
+      "fitness",
+      "training",
+      "artificial intelligence",
+      "diet plan",
+      "weight loss",
+      "gain muscle",
+    ],
     authors: [{ name: "AIFitTutor Team" }],
     openGraph: {
       title: t("og_title"),
@@ -49,10 +58,12 @@ export async function generateMetadata(
 
 import { CookieConsent } from "@/components/common/CookieConsent";
 
-export default async function RootLayout(props: Readonly<{
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}>) {
+export default async function RootLayout(
+  props: Readonly<{
+    children: React.ReactNode;
+    params: Promise<{ locale: string }>;
+  }>,
+) {
   const params = await props.params;
   const { locale } = params;
   const { children } = props;
@@ -62,13 +73,18 @@ export default async function RootLayout(props: Readonly<{
 
   return (
     <html lang={locale} className="scroll-smooth">
-      <body className={`${inter.className} bg-slate-950 text-slate-50 antialiased`}>
+      <SpeedInsights />
+      <body
+        className={`${inter.className} bg-slate-950 text-slate-50 antialiased`}
+      >
         <NextIntlClientProvider messages={messages}>
           {children}
           <CookieConsent />
           <Toaster />
           <Analytics />
-          {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
+          {process.env.NEXT_PUBLIC_GA_ID && (
+            <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+          )}
         </NextIntlClientProvider>
       </body>
     </html>
